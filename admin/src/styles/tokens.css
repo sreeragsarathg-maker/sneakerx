@@ -1,0 +1,43 @@
+:root {
+  /* SneakerX Vault Lounge Palette: Obsidian, Espresso, Burgundy, Warm Ivory */
+  --sx-primary: #f3ebdd;
+  --sx-on-primary: #251b1d;
+  --sx-primary-hover: #ffffff;
+
+  --sx-accent: #541c2a;
+  --sx-on-accent: #f3ebdd;
+  --sx-accent-dark: #3e131e;
+  --sx-accent-light: #9e3852;
+  --sx-accent-soft: #2b151b;
+  --sx-on-accent-soft: #f3ebdd;
+
+  /* Surface & Elevation Tokens */
+  --sx-surface: #160f11;
+  --sx-on-surface: #f3ebdd;
+  --sx-surface-container-low: #1b1215;
+  --sx-surface-container: #21171a;
+  --sx-surface-container-high: #251b1d;
+  --sx-on-surface-variant: #d6cbbb;
+  --sx-outline: #7a686b;
+  --sx-outline-variant: rgba(243, 235, 221, 0.14);
+
+  --sx-dark-surface: #160f11;
+  --sx-dark-surface-elevated: #251b1d;
+  --sx-dark-on-surface: #f3ebdd;
+  --sx-dark-on-surface-muted: #d6cbbb;
+  --sx-dark-outline: rgba(243, 235, 221, 0.16);
+
+  /* Semantic Status Tokens */
+  --sx-success: #4ade80;
+  --sx-on-success: #052e16;
+  --sx-error: #fca5a5;
+  --sx-on-error: #251b1d;
+  --sx-warning: #f6c48c;
+  --sx-on-warning: #251b1d;
+
+  /* Motion Curves */
+  --sx-ease-editorial: cubic-bezier(0.2, 0, 0, 1);
+  --sx-duration-state: 150ms;
+  --sx-duration-card: 300ms;
+  --sx-duration-surface: 250ms;
+}

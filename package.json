@@ -1,0 +1,21 @@
+{
+  "name": "sneakerx-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "user",
+    "admin"
+  ],
+  "scripts": {
+    "dev": "concurrently -n \"USER,ADMIN,API\" -c \"cyan,green,yellow\" \"npm --workspace=user run dev\" \"npm --workspace=admin run dev\" \"npm --prefix backend start\"",
+    "dev:user": "npm --workspace=user run dev",
+    "dev:admin": "npm --workspace=admin run dev",
+    "server": "npm --prefix backend start",
+    "build": "npm --workspace=user run build && npm --workspace=admin run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "json-server": "^0.17.4"
+  }
+}

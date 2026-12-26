@@ -1,0 +1,132 @@
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--sx-surface);
+  color: var(--sx-on-surface);
+  font-family: 'Lexend', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  user-select: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Studio photo integration & masks */
+.shoe-studio-sync {
+  filter: contrast(1.03);
+}
+
+.hero-studio-sync {
+  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 54% 50%, #000 52%, transparent 98%);
+  mask-image: radial-gradient(ellipse 84% 84% at 54% 50%, #000 52%, transparent 98%);
+}
+
+.dark-studio-sync {
+  -webkit-mask-image: radial-gradient(ellipse 90% 88% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 88% at 50% 50%, #000 62%, transparent 100%);
+}
+
+/* Hero synced slides */
+.hero-changing-bg {
+  background: var(--sx-surface);
+}
+
+.hero-sync-bg {
+  transition: background 900ms var(--sx-ease-editorial);
+}
+
+.hero-bg-slide {
+  opacity: 0;
+  transform: scale(0.97);
+  transition:
+    opacity 900ms var(--sx-ease-editorial),
+    transform 1200ms var(--sx-ease-editorial);
+}
+
+.hero-bg-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-slide-btn {
+  background-color: var(--sx-surface-container-low);
+  color: var(--sx-on-surface);
+  border-color: var(--sx-outline-variant);
+  transition:
+    background-color var(--sx-duration-state) ease-out,
+    color var(--sx-duration-state) ease-out,
+    border-color var(--sx-duration-state) ease-out;
+}
+
+.hero-slide-btn:hover {
+  border-color: var(--sx-outline);
+}
+
+.hero-slide-btn.is-active {
+  background-color: var(--sx-accent);
+  color: var(--sx-on-accent);
+  border-color: var(--sx-accent);
+}
+
+/* Dark theme form inputs override for @tailwindcss/forms */
+input[type='text'],
+input[type='email'],
+input[type='tel'],
+input[type='password'],
+input[type='search'],
+select,
+textarea {
+  background-color: var(--sx-surface);
+  color: var(--sx-on-surface);
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  background-color: var(--sx-surface-container-low);
+  border-color: var(--sx-outline);
+  color: var(--sx-primary);
+}
+
+input[type='checkbox']:checked,
+input[type='radio']:checked {
+  background-color: var(--sx-primary);
+  border-color: var(--sx-primary);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #160f11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #541c2a;
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7b2b3f;
+}

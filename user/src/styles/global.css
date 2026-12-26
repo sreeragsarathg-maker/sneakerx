@@ -1,0 +1,210 @@
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--sx-surface);
+  color: var(--sx-on-surface);
+  font-family: 'Lexend', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  user-select: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Editorial Stitch Hero Burgundy & Espresso campaign scrims + cutout blending */
+.hero-campaign-veil-mobile {
+  background: linear-gradient(
+    180deg,
+    rgba(37, 27, 29, 0.88) 0%,
+    rgba(54, 18, 28, 0.68) 36%,
+    rgba(84, 28, 42, 0.14) 62%,
+    rgba(37, 27, 29, 0.35) 100%
+  );
+}
+
+.hero-campaign-veil {
+  background: linear-gradient(
+    90deg,
+    rgba(37, 27, 29, 0.9) 0%,
+    rgba(54, 18, 28, 0.7) 24%,
+    rgba(84, 28, 42, 0.28) 42%,
+    rgba(84, 28, 42, 0) 60%
+  );
+}
+
+.hero-cutout-blend {
+  filter: sepia(0.14) saturate(1.06) brightness(0.92) contrast(1.04) hue-rotate(-3deg)
+    drop-shadow(0 20px 24px rgba(18, 8, 10, 0.54))
+    drop-shadow(0 4px 10px rgba(84, 28, 42, 0.42));
+}
+
+.hero-bg-slide {
+  opacity: 0;
+  transform: translateY(16px) scale(0.93);
+  transition:
+    opacity 650ms var(--sx-ease-editorial),
+    transform 700ms var(--sx-ease-editorial);
+}
+
+.hero-bg-slide.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.card-ivory-stage {
+  background: radial-gradient(
+    circle at 50% 44%,
+    #fbf7f0 0%,
+    #f3ebdd 68%,
+    #eadec9 100%
+  );
+}
+
+.card-shoe-shadow {
+  filter: drop-shadow(0 14px 18px rgba(37, 27, 29, 0.18));
+}
+
+/* Studio photo integration & masks */
+.shoe-studio-sync {
+  filter: contrast(1.03);
+}
+
+.hero-studio-sync {
+  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 54% 50%, #000 52%, transparent 98%);
+  mask-image: radial-gradient(ellipse 84% 84% at 54% 50%, #000 52%, transparent 98%);
+}
+
+.dark-studio-sync {
+  -webkit-mask-image: radial-gradient(ellipse 90% 88% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 88% at 50% 50%, #000 62%, transparent 100%);
+}
+
+/* Hero synced slides */
+.hero-changing-bg {
+  background: var(--sx-surface);
+}
+
+.hero-sync-bg {
+  transition: background 900ms var(--sx-ease-editorial);
+}
+
+.hero-bg-slide {
+  opacity: 0;
+  transform: scale(0.97);
+  transition:
+    opacity 900ms var(--sx-ease-editorial),
+    transform 1200ms var(--sx-ease-editorial);
+}
+
+.hero-bg-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-slide-btn {
+  background-color: var(--sx-surface-container-low);
+  color: var(--sx-on-surface);
+  border-color: var(--sx-outline-variant);
+  transition:
+    background-color var(--sx-duration-state) ease-out,
+    color var(--sx-duration-state) ease-out,
+    border-color var(--sx-duration-state) ease-out;
+}
+
+.hero-slide-btn:hover {
+  border-color: var(--sx-outline);
+}
+
+.hero-slide-btn.is-active {
+  background-color: var(--sx-accent);
+  color: var(--sx-on-accent);
+  border-color: var(--sx-accent);
+}
+
+/* Light theme form defaults with zero specificity so Tailwind utilities always win */
+:where(
+  input[type='text'],
+  input[type='email'],
+  input[type='tel'],
+  input[type='password'],
+  input[type='search'],
+  select,
+  textarea
+) {
+  background-color: var(--sx-surface);
+  color: var(--sx-on-surface);
+}
+
+:where(input[type='checkbox'], input[type='radio']) {
+  background-color: var(--sx-surface-container-low);
+  border-color: var(--sx-outline);
+  color: var(--sx-primary);
+}
+
+:where(input[type='checkbox']:checked, input[type='radio']:checked) {
+  background-color: var(--sx-primary);
+  border-color: var(--sx-primary);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sx-surface-container-low);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sx-outline-variant);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sx-outline);
+}
+
+/* Dark Burgundy & Espresso Vault Lounge surfaces */
+.vault-crimson-glow {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(84, 28, 42, 0.62) 0%,
+    rgba(56, 20, 29, 0.28) 46%,
+    rgba(22, 15, 17, 0) 76%
+  );
+}
+
+.vault-shoe-shadow {
+  filter: drop-shadow(0 24px 28px rgba(8, 3, 5, 0.84))
+    drop-shadow(0 8px 16px rgba(84, 28, 42, 0.45));
+}
+
+.vault-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(243, 235, 221, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 235, 221, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}

@@ -1,0 +1,43 @@
+:root {
+  /* Brand Palette Tokens: Burgundy, Warm Ivory, Espresso */
+  --sx-primary: #541c2a;
+  --sx-on-primary: #ffffff;
+  --sx-primary-hover: #3e131e;
+
+  --sx-accent: #541c2a;
+  --sx-on-accent: #ffffff;
+  --sx-accent-dark: #251b1d;
+  --sx-accent-light: #541c2a;
+  --sx-accent-soft: #f3ebdd;
+  --sx-on-accent-soft: #251b1d;
+
+  /* Surface & Elevation Tokens */
+  --sx-surface: #ffffff;
+  --sx-on-surface: #251b1d;
+  --sx-surface-container-low: #f3ebdd;
+  --sx-surface-container: #ece1ce;
+  --sx-surface-container-high: #e4d6bf;
+  --sx-on-surface-variant: #5b4b4e;
+  --sx-outline: #7a686b;
+  --sx-outline-variant: #d6cbbb;
+
+  --sx-dark-surface: #251b1d;
+  --sx-dark-surface-elevated: #382a2d;
+  --sx-dark-on-surface: #ffffff;
+  --sx-dark-on-surface-muted: #d6cbbb;
+  --sx-dark-outline: #5b4b4e;
+
+  /* Semantic Status Tokens */
+  --sx-success: #166534;
+  --sx-on-success: #ffffff;
+  --sx-error: #ba1a1a;
+  --sx-on-error: #ffffff;
+  --sx-warning: #b45309;
+  --sx-on-warning: #ffffff;
+
+  /* Motion Curves */
+  --sx-ease-editorial: cubic-bezier(0.2, 0, 0, 1);
+  --sx-duration-state: 150ms;
+  --sx-duration-card: 300ms;
+  --sx-duration-surface: 250ms;
+}

@@ -1,0 +1,2336 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Nike Air Force 1 '07",
+      "brand": "Nike",
+      "category": "Lifestyle",
+      "description": "Nike Air Force 1 '07 footwear. Sample product listing for the SneakerX study project.",
+      "price": 8995,
+      "discountPrice": 7646,
+      "images": [
+        "/images/nike-air-force-1-07.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 17,
+      "featured": true,
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "name": "Nike Air Max 90",
+      "brand": "Nike",
+      "category": "Lifestyle",
+      "description": "Nike Air Max 90 footwear. Sample product listing for the SneakerX study project.",
+      "price": 11495,
+      "discountPrice": 9771,
+      "images": [
+        "/images/nike-air-max-90.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 24,
+      "featured": true,
+      "status": "active",
+      "limitedEdition": true
+    },
+    {
+      "id": 3,
+      "name": "Nike Dunk Low",
+      "brand": "Nike",
+      "category": "Lifestyle",
+      "description": "Nike Dunk Low footwear. Sample product listing for the SneakerX study project.",
+      "price": 9695,
+      "discountPrice": 8241,
+      "images": [
+        "/images/nike-dunk-low.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 31,
+      "featured": true,
+      "status": "active",
+      "limitedEdition": true
+    },
+    {
+      "id": 4,
+      "name": "Nike Air Jordan 1 Retro High",
+      "brand": "Nike",
+      "category": "Basketball",
+      "description": "Nike Air Jordan 1 Retro High footwear. Sample product listing for the SneakerX study project.",
+      "price": 16995,
+      "discountPrice": 14446,
+      "images": [
+        "/images/nike-air-jordan-1-retro-high.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 38,
+      "featured": false,
+      "status": "active",
+      "limitedEdition": true
+    },
+    {
+      "id": 5,
+      "name": "Nike Air Max Excee",
+      "brand": "Nike",
+      "category": "Lifestyle",
+      "description": "Nike Air Max Excee footwear. Sample product listing for the SneakerX study project.",
+      "price": 7495,
+      "discountPrice": 6371,
+      "images": [
+        "/images/nike-air-max-excee.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 45,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 6,
+      "name": "Nike Pegasus 41",
+      "brand": "Nike",
+      "category": "Running",
+      "description": "Nike Pegasus 41 footwear. Sample product listing for the SneakerX study project.",
+      "price": 11895,
+      "discountPrice": 10111,
+      "images": [
+        "/images/nike-pegasus-41.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 11,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 7,
+      "name": "Nike Revolution 7",
+      "brand": "Nike",
+      "category": "Running",
+      "description": "Nike Revolution 7 footwear. Sample product listing for the SneakerX study project.",
+      "price": 4995,
+      "discountPrice": 4246,
+      "images": [
+        "/images/nike-revolution-7.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 18,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 8,
+      "name": "Nike Court Vision Low",
+      "brand": "Nike",
+      "category": "Lifestyle",
+      "description": "Nike Court Vision Low footwear. Sample product listing for the SneakerX study project.",
+      "price": 5995,
+      "discountPrice": 5096,
+      "images": [
+        "/images/nike-court-vision-low.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 25,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 9,
+      "name": "Nike Blazer Mid '77",
+      "brand": "Nike",
+      "category": "Lifestyle",
+      "description": "Nike Blazer Mid '77 footwear. Sample product listing for the SneakerX study project.",
+      "price": 9295,
+      "discountPrice": 7901,
+      "images": [
+        "/images/nike-blazer-mid-77.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 32,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 10,
+      "name": "Nike Zoom Fly 6",
+      "brand": "Nike",
+      "category": "Running",
+      "description": "Nike Zoom Fly 6 footwear. Sample product listing for the SneakerX study project.",
+      "price": 15995,
+      "discountPrice": 13596,
+      "images": [
+        "/images/nike-zoom-fly-6.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 39,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 11,
+      "name": "Nike Vomero 18",
+      "brand": "Nike",
+      "category": "Running",
+      "description": "Nike Vomero 18 footwear. Sample product listing for the SneakerX study project.",
+      "price": 14995,
+      "discountPrice": 12746,
+      "images": [
+        "/images/nike-vomero-18.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 46,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 12,
+      "name": "Nike P-6000",
+      "brand": "Nike",
+      "category": "Lifestyle",
+      "description": "Nike P-6000 footwear. Sample product listing for the SneakerX study project.",
+      "price": 10795,
+      "discountPrice": 9176,
+      "images": [
+        "/images/nike-p-6000.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 12,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 13,
+      "name": "Nike Air Max SC",
+      "brand": "Nike",
+      "category": "Lifestyle",
+      "description": "Nike Air Max SC footwear. Sample product listing for the SneakerX study project.",
+      "price": 6995,
+      "discountPrice": 5946,
+      "images": [
+        "/images/nike-air-max-sc.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 19,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 14,
+      "name": "Nike Initiator",
+      "brand": "Nike",
+      "category": "Running",
+      "description": "Nike Initiator footwear. Sample product listing for the SneakerX study project.",
+      "price": 7495,
+      "discountPrice": 6371,
+      "images": [
+        "/images/nike-initiator.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 26,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 15,
+      "name": "Nike Killshot 2",
+      "brand": "Nike",
+      "category": "Lifestyle",
+      "description": "Nike Killshot 2 footwear. Sample product listing for the SneakerX study project.",
+      "price": 8495,
+      "discountPrice": 7221,
+      "images": [
+        "/images/nike-killshot-2.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 33,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 16,
+      "name": "Adidas Samba OG",
+      "brand": "Adidas",
+      "category": "Lifestyle",
+      "description": "Adidas Samba OG footwear. Sample product listing for the SneakerX study project.",
+      "price": 10999,
+      "discountPrice": 9349,
+      "images": [
+        "/images/adidas-samba-og.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 40,
+      "featured": true,
+      "status": "active",
+      "limitedEdition": true
+    },
+    {
+      "id": 17,
+      "name": "Adidas Superstar",
+      "brand": "Adidas",
+      "category": "Lifestyle",
+      "description": "Adidas Superstar footwear. Sample product listing for the SneakerX study project.",
+      "price": 8999,
+      "discountPrice": 7649,
+      "images": [
+        "/images/adidas-superstar.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 47,
+      "featured": true,
+      "status": "active"
+    },
+    {
+      "id": 18,
+      "name": "Adidas Ultraboost 5",
+      "brand": "Adidas",
+      "category": "Running",
+      "description": "Adidas Ultraboost 5 footwear. Sample product listing for the SneakerX study project.",
+      "price": 16999,
+      "discountPrice": 14449,
+      "images": [
+        "/images/adidas-ultraboost-5.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 13,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 19,
+      "name": "Adidas Gazelle",
+      "brand": "Adidas",
+      "category": "Lifestyle",
+      "description": "Adidas Gazelle footwear. Sample product listing for the SneakerX study project.",
+      "price": 10999,
+      "discountPrice": 9349,
+      "images": [
+        "/images/adidas-gazelle.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 20,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 20,
+      "name": "Adidas Forum Low",
+      "brand": "Adidas",
+      "category": "Basketball",
+      "description": "Adidas Forum Low footwear. Sample product listing for the SneakerX study project.",
+      "price": 9999,
+      "discountPrice": 8499,
+      "images": [
+        "/images/adidas-forum-low.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 27,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 21,
+      "name": "Adidas Stan Smith",
+      "brand": "Adidas",
+      "category": "Lifestyle",
+      "description": "Adidas Stan Smith footwear. Sample product listing for the SneakerX study project.",
+      "price": 8999,
+      "discountPrice": 7649,
+      "images": [
+        "/images/adidas-stan-smith.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 34,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 22,
+      "name": "Adidas Campus 00s",
+      "brand": "Adidas",
+      "category": "Lifestyle",
+      "description": "Adidas Campus 00s footwear. Sample product listing for the SneakerX study project.",
+      "price": 10999,
+      "discountPrice": 9349,
+      "images": [
+        "/images/adidas-campus-00s.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 41,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 23,
+      "name": "Adidas Runfalcon 5",
+      "brand": "Adidas",
+      "category": "Running",
+      "description": "Adidas Runfalcon 5 footwear. Sample product listing for the SneakerX study project.",
+      "price": 4999,
+      "discountPrice": 4249,
+      "images": [
+        "/images/adidas-runfalcon-5.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 48,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 24,
+      "name": "Adidas Duramo SL",
+      "brand": "Adidas",
+      "category": "Running",
+      "description": "Adidas Duramo SL footwear. Sample product listing for the SneakerX study project.",
+      "price": 5499,
+      "discountPrice": 4674,
+      "images": [
+        "/images/adidas-duramo-sl.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 14,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 25,
+      "name": "Adidas Response Runner",
+      "brand": "Adidas",
+      "category": "Running",
+      "description": "Adidas Response Runner footwear. Sample product listing for the SneakerX study project.",
+      "price": 5999,
+      "discountPrice": 5099,
+      "images": [
+        "/images/adidas-response-runner.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 21,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 26,
+      "name": "Adidas Ozweego",
+      "brand": "Adidas",
+      "category": "Lifestyle",
+      "description": "Adidas Ozweego footwear. Sample product listing for the SneakerX study project.",
+      "price": 11999,
+      "discountPrice": 10199,
+      "images": [
+        "/images/adidas-ozweego.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 28,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 27,
+      "name": "Adidas NMD_R1",
+      "brand": "Adidas",
+      "category": "Lifestyle",
+      "description": "Adidas NMD_R1 footwear. Sample product listing for the SneakerX study project.",
+      "price": 13999,
+      "discountPrice": 11899,
+      "images": [
+        "/images/adidas-nmd_r1.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 35,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 28,
+      "name": "Adidas Adizero SL 2",
+      "brand": "Adidas",
+      "category": "Running",
+      "description": "Adidas Adizero SL 2 footwear. Sample product listing for the SneakerX study project.",
+      "price": 11999,
+      "discountPrice": 10199,
+      "images": [
+        "/images/adidas-adizero-sl-2.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 42,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 29,
+      "name": "Adidas Supernova Rise",
+      "brand": "Adidas",
+      "category": "Running",
+      "description": "Adidas Supernova Rise footwear. Sample product listing for the SneakerX study project.",
+      "price": 13999,
+      "discountPrice": 11899,
+      "images": [
+        "/images/adidas-supernova-rise.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 49,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 30,
+      "name": "Adidas Rivalry Low",
+      "brand": "Adidas",
+      "category": "Basketball",
+      "description": "Adidas Rivalry Low footwear. Sample product listing for the SneakerX study project.",
+      "price": 8999,
+      "discountPrice": 7649,
+      "images": [
+        "/images/adidas-rivalry-low.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 15,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 31,
+      "name": "Puma Suede Classic",
+      "brand": "Puma",
+      "category": "Lifestyle",
+      "description": "Puma Suede Classic footwear. Sample product listing for the SneakerX study project.",
+      "price": 6999,
+      "discountPrice": 5949,
+      "images": [
+        "/images/puma-suede-classic.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 22,
+      "featured": true,
+      "status": "active"
+    },
+    {
+      "id": 32,
+      "name": "Puma RS-X",
+      "brand": "Puma",
+      "category": "Lifestyle",
+      "description": "Puma RS-X footwear. Sample product listing for the SneakerX study project.",
+      "price": 9999,
+      "discountPrice": 8499,
+      "images": [
+        "/images/puma-rs-x.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 29,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 33,
+      "name": "Puma Palermo",
+      "brand": "Puma",
+      "category": "Lifestyle",
+      "description": "Puma Palermo footwear. Sample product listing for the SneakerX study project.",
+      "price": 7999,
+      "discountPrice": 6799,
+      "images": [
+        "/images/puma-palermo.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 36,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 34,
+      "name": "Puma Future Rider",
+      "brand": "Puma",
+      "category": "Lifestyle",
+      "description": "Puma Future Rider footwear. Sample product listing for the SneakerX study project.",
+      "price": 8999,
+      "discountPrice": 7649,
+      "images": [
+        "/images/puma-future-rider.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 43,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 35,
+      "name": "Puma Slipstream",
+      "brand": "Puma",
+      "category": "Lifestyle",
+      "description": "Puma Slipstream footwear. Sample product listing for the SneakerX study project.",
+      "price": 9999,
+      "discountPrice": 8499,
+      "images": [
+        "/images/puma-slipstream.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 50,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 36,
+      "name": "Puma Caven 2.0",
+      "brand": "Puma",
+      "category": "Lifestyle",
+      "description": "Puma Caven 2.0 footwear. Sample product listing for the SneakerX study project.",
+      "price": 4999,
+      "discountPrice": 4249,
+      "images": [
+        "/images/puma-caven-2.0.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 16,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 37,
+      "name": "Puma Smashic",
+      "brand": "Puma",
+      "category": "Lifestyle",
+      "description": "Puma Smashic footwear. Sample product listing for the SneakerX study project.",
+      "price": 3999,
+      "discountPrice": 3399,
+      "images": [
+        "/images/puma-smashic.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 23,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 38,
+      "name": "Puma Softride Enzo",
+      "brand": "Puma",
+      "category": "Running",
+      "description": "Puma Softride Enzo footwear. Sample product listing for the SneakerX study project.",
+      "price": 5999,
+      "discountPrice": 5099,
+      "images": [
+        "/images/puma-softride-enzo.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 30,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 39,
+      "name": "Puma Deviate Nitro 3",
+      "brand": "Puma",
+      "category": "Running",
+      "description": "Puma Deviate Nitro 3 footwear. Sample product listing for the SneakerX study project.",
+      "price": 14999,
+      "discountPrice": 12749,
+      "images": [
+        "/images/puma-deviate-nitro-3.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 37,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 40,
+      "name": "Puma Velocity Nitro 3",
+      "brand": "Puma",
+      "category": "Running",
+      "description": "Puma Velocity Nitro 3 footwear. Sample product listing for the SneakerX study project.",
+      "price": 11999,
+      "discountPrice": 10199,
+      "images": [
+        "/images/puma-velocity-nitro-3.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 44,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 41,
+      "name": "New Balance 574",
+      "brand": "New Balance",
+      "category": "Lifestyle",
+      "description": "New Balance 574 footwear. Sample product listing for the SneakerX study project.",
+      "price": 9999,
+      "discountPrice": 8499,
+      "images": [
+        "/images/new-balance-574.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 10,
+      "featured": true,
+      "status": "active"
+    },
+    {
+      "id": 42,
+      "name": "New Balance 9060",
+      "brand": "New Balance",
+      "category": "Lifestyle",
+      "description": "New Balance 9060 footwear. Sample product listing for the SneakerX study project.",
+      "price": 14999,
+      "discountPrice": 12749,
+      "images": [
+        "/images/new-balance-9060.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 17,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 43,
+      "name": "New Balance 530",
+      "brand": "New Balance",
+      "category": "Lifestyle",
+      "description": "New Balance 530 footwear. Sample product listing for the SneakerX study project.",
+      "price": 10999,
+      "discountPrice": 9349,
+      "images": [
+        "/images/new-balance-530.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 24,
+      "featured": true,
+      "status": "active"
+    },
+    {
+      "id": 44,
+      "name": "New Balance 327",
+      "brand": "New Balance",
+      "category": "Lifestyle",
+      "description": "New Balance 327 footwear. Sample product listing for the SneakerX study project.",
+      "price": 9999,
+      "discountPrice": 8499,
+      "images": [
+        "/images/new-balance-327.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 31,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 45,
+      "name": "New Balance 2002R",
+      "brand": "New Balance",
+      "category": "Lifestyle",
+      "description": "New Balance 2002R footwear. Sample product listing for the SneakerX study project.",
+      "price": 14999,
+      "discountPrice": 12749,
+      "images": [
+        "/images/new-balance-2002r.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 38,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 46,
+      "name": "New Balance 550",
+      "brand": "New Balance",
+      "category": "Basketball",
+      "description": "New Balance 550 footwear. Sample product listing for the SneakerX study project.",
+      "price": 11999,
+      "discountPrice": 10199,
+      "images": [
+        "/images/new-balance-550.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 45,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 47,
+      "name": "New Balance 990v6",
+      "brand": "New Balance",
+      "category": "Lifestyle",
+      "description": "New Balance 990v6 footwear. Sample product listing for the SneakerX study project.",
+      "price": 22999,
+      "discountPrice": 19549,
+      "images": [
+        "/images/new-balance-990v6.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 11,
+      "featured": false,
+      "status": "active",
+      "limitedEdition": true
+    },
+    {
+      "id": 48,
+      "name": "New Balance Fresh Foam X 1080",
+      "brand": "New Balance",
+      "category": "Running",
+      "description": "New Balance Fresh Foam X 1080 footwear. Sample product listing for the SneakerX study project.",
+      "price": 16999,
+      "discountPrice": 14449,
+      "images": [
+        "/images/new-balance-fresh-foam-x-1080.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 18,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 49,
+      "name": "New Balance 880",
+      "brand": "New Balance",
+      "category": "Running",
+      "description": "New Balance 880 footwear. Sample product listing for the SneakerX study project.",
+      "price": 12999,
+      "discountPrice": 11049,
+      "images": [
+        "/images/new-balance-880.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 25,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 50,
+      "name": "New Balance 608",
+      "brand": "New Balance",
+      "category": "Training",
+      "description": "New Balance 608 footwear. Sample product listing for the SneakerX study project.",
+      "price": 8999,
+      "discountPrice": 7649,
+      "images": [
+        "/images/new-balance-608.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 32,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 51,
+      "name": "Converse Chuck Taylor All Star High",
+      "brand": "Converse",
+      "category": "Lifestyle",
+      "description": "Converse Chuck Taylor All Star High footwear. Sample product listing for the SneakerX study project.",
+      "price": 4999,
+      "discountPrice": 4249,
+      "images": [
+        "/images/converse-chuck-taylor-all-star-high.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 39,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 52,
+      "name": "Converse Chuck Taylor Low",
+      "brand": "Converse",
+      "category": "Lifestyle",
+      "description": "Converse Chuck Taylor Low footwear. Sample product listing for the SneakerX study project.",
+      "price": 3999,
+      "discountPrice": 3399,
+      "images": [
+        "/images/converse-chuck-taylor-low.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 46,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 53,
+      "name": "Converse Chuck 70 High",
+      "brand": "Converse",
+      "category": "Lifestyle",
+      "description": "Converse Chuck 70 High footwear. Sample product listing for the SneakerX study project.",
+      "price": 6999,
+      "discountPrice": 5949,
+      "images": [
+        "/images/converse-chuck-70-high.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 12,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 54,
+      "name": "Converse Chuck 70 Low",
+      "brand": "Converse",
+      "category": "Lifestyle",
+      "description": "Converse Chuck 70 Low footwear. Sample product listing for the SneakerX study project.",
+      "price": 5999,
+      "discountPrice": 5099,
+      "images": [
+        "/images/converse-chuck-70-low.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 19,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 55,
+      "name": "Converse Run Star Hike",
+      "brand": "Converse",
+      "category": "Lifestyle",
+      "description": "Converse Run Star Hike footwear. Sample product listing for the SneakerX study project.",
+      "price": 8999,
+      "discountPrice": 7649,
+      "images": [
+        "/images/converse-run-star-hike.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 26,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 56,
+      "name": "Converse One Star",
+      "brand": "Converse",
+      "category": "Lifestyle",
+      "description": "Converse One Star footwear. Sample product listing for the SneakerX study project.",
+      "price": 5999,
+      "discountPrice": 5099,
+      "images": [
+        "/images/converse-one-star.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 33,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 57,
+      "name": "Converse Pro Blaze",
+      "brand": "Converse",
+      "category": "Lifestyle",
+      "description": "Converse Pro Blaze footwear. Sample product listing for the SneakerX study project.",
+      "price": 5499,
+      "discountPrice": 4674,
+      "images": [
+        "/images/converse-pro-blaze.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 40,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 58,
+      "name": "Converse Weapon CX",
+      "brand": "Converse",
+      "category": "Basketball",
+      "description": "Converse Weapon CX footwear. Sample product listing for the SneakerX study project.",
+      "price": 7999,
+      "discountPrice": 6799,
+      "images": [
+        "/images/converse-weapon-cx.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 47,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 59,
+      "name": "Converse Run Star Legacy",
+      "brand": "Converse",
+      "category": "Lifestyle",
+      "description": "Converse Run Star Legacy footwear. Sample product listing for the SneakerX study project.",
+      "price": 9999,
+      "discountPrice": 8499,
+      "images": [
+        "/images/converse-run-star-legacy.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 13,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 60,
+      "name": "Converse All Star Move",
+      "brand": "Converse",
+      "category": "Lifestyle",
+      "description": "Converse All Star Move footwear. Sample product listing for the SneakerX study project.",
+      "price": 5999,
+      "discountPrice": 5099,
+      "images": [
+        "/images/converse-all-star-move.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 20,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 61,
+      "name": "Reebok Club C 85",
+      "brand": "Reebok",
+      "category": "Lifestyle",
+      "description": "Reebok Club C 85 footwear. Sample product listing for the SneakerX study project.",
+      "price": 6999,
+      "discountPrice": 5949,
+      "images": [
+        "/images/reebok-club-c-85.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 27,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 62,
+      "name": "Reebok Classic Leather",
+      "brand": "Reebok",
+      "category": "Lifestyle",
+      "description": "Reebok Classic Leather footwear. Sample product listing for the SneakerX study project.",
+      "price": 5999,
+      "discountPrice": 5099,
+      "images": [
+        "/images/reebok-classic-leather.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 34,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 63,
+      "name": "Reebok Classic Nylon",
+      "brand": "Reebok",
+      "category": "Lifestyle",
+      "description": "Reebok Classic Nylon footwear. Sample product listing for the SneakerX study project.",
+      "price": 5499,
+      "discountPrice": 4674,
+      "images": [
+        "/images/reebok-classic-nylon.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 41,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 64,
+      "name": "Reebok Nano X5",
+      "brand": "Reebok",
+      "category": "Training",
+      "description": "Reebok Nano X5 footwear. Sample product listing for the SneakerX study project.",
+      "price": 12999,
+      "discountPrice": 11049,
+      "images": [
+        "/images/reebok-nano-x5.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 48,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 65,
+      "name": "Reebok Floatzig 1",
+      "brand": "Reebok",
+      "category": "Running",
+      "description": "Reebok Floatzig 1 footwear. Sample product listing for the SneakerX study project.",
+      "price": 10999,
+      "discountPrice": 9349,
+      "images": [
+        "/images/reebok-floatzig-1.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 14,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 66,
+      "name": "Reebok Zig Kinetica",
+      "brand": "Reebok",
+      "category": "Lifestyle",
+      "description": "Reebok Zig Kinetica footwear. Sample product listing for the SneakerX study project.",
+      "price": 9999,
+      "discountPrice": 8499,
+      "images": [
+        "/images/reebok-zig-kinetica.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 21,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 67,
+      "name": "Reebok Royal Complete",
+      "brand": "Reebok",
+      "category": "Lifestyle",
+      "description": "Reebok Royal Complete footwear. Sample product listing for the SneakerX study project.",
+      "price": 4499,
+      "discountPrice": 3824,
+      "images": [
+        "/images/reebok-royal-complete.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 28,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 68,
+      "name": "Reebok Energen Tech Plus",
+      "brand": "Reebok",
+      "category": "Running",
+      "description": "Reebok Energen Tech Plus footwear. Sample product listing for the SneakerX study project.",
+      "price": 5999,
+      "discountPrice": 5099,
+      "images": [
+        "/images/reebok-energen-tech-plus.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 35,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 69,
+      "name": "Reebok BB 4000 II",
+      "brand": "Reebok",
+      "category": "Basketball",
+      "description": "Reebok BB 4000 II footwear. Sample product listing for the SneakerX study project.",
+      "price": 7999,
+      "discountPrice": 6799,
+      "images": [
+        "/images/reebok-bb-4000-ii.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 42,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 70,
+      "name": "Reebok Club C Revenge",
+      "brand": "Reebok",
+      "category": "Lifestyle",
+      "description": "Reebok Club C Revenge footwear. Sample product listing for the SneakerX study project.",
+      "price": 7499,
+      "discountPrice": 6374,
+      "images": [
+        "/images/reebok-club-c-revenge.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 49,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 71,
+      "name": "ASICS Gel-Kayano 31",
+      "brand": "ASICS",
+      "category": "Running",
+      "description": "ASICS Gel-Kayano 31 footwear. Sample product listing for the SneakerX study project.",
+      "price": 16999,
+      "discountPrice": 14449,
+      "images": [
+        "/images/asics-gel-kayano-31.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 15,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 72,
+      "name": "ASICS Gel-Nimbus 27",
+      "brand": "ASICS",
+      "category": "Running",
+      "description": "ASICS Gel-Nimbus 27 footwear. Sample product listing for the SneakerX study project.",
+      "price": 17999,
+      "discountPrice": 15299,
+      "images": [
+        "/images/asics-gel-nimbus-27.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 22,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 73,
+      "name": "ASICS Gel-1130",
+      "brand": "ASICS",
+      "category": "Lifestyle",
+      "description": "ASICS Gel-1130 footwear. Sample product listing for the SneakerX study project.",
+      "price": 10999,
+      "discountPrice": 9349,
+      "images": [
+        "/images/asics-gel-1130.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 29,
+      "featured": true,
+      "status": "active"
+    },
+    {
+      "id": 74,
+      "name": "ASICS Gel-NYC",
+      "brand": "ASICS",
+      "category": "Lifestyle",
+      "description": "ASICS Gel-NYC footwear. Sample product listing for the SneakerX study project.",
+      "price": 13999,
+      "discountPrice": 11899,
+      "images": [
+        "/images/asics-gel-nyc.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 36,
+      "featured": false,
+      "status": "active",
+      "limitedEdition": true
+    },
+    {
+      "id": 75,
+      "name": "ASICS Gel-Cumulus 26",
+      "brand": "ASICS",
+      "category": "Running",
+      "description": "ASICS Gel-Cumulus 26 footwear. Sample product listing for the SneakerX study project.",
+      "price": 12999,
+      "discountPrice": 11049,
+      "images": [
+        "/images/asics-gel-cumulus-26.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 43,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 76,
+      "name": "ASICS GT-2000 13",
+      "brand": "ASICS",
+      "category": "Running",
+      "description": "ASICS GT-2000 13 footwear. Sample product listing for the SneakerX study project.",
+      "price": 11999,
+      "discountPrice": 10199,
+      "images": [
+        "/images/asics-gt-2000-13.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 50,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 77,
+      "name": "ASICS Novablast 5",
+      "brand": "ASICS",
+      "category": "Running",
+      "description": "ASICS Novablast 5 footwear. Sample product listing for the SneakerX study project.",
+      "price": 14999,
+      "discountPrice": 12749,
+      "images": [
+        "/images/asics-novablast-5.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 16,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 78,
+      "name": "ASICS Japan S",
+      "brand": "ASICS",
+      "category": "Lifestyle",
+      "description": "ASICS Japan S footwear. Sample product listing for the SneakerX study project.",
+      "price": 6999,
+      "discountPrice": 5949,
+      "images": [
+        "/images/asics-japan-s.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 23,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 79,
+      "name": "ASICS Gel-Contend 9",
+      "brand": "ASICS",
+      "category": "Running",
+      "description": "ASICS Gel-Contend 9 footwear. Sample product listing for the SneakerX study project.",
+      "price": 5999,
+      "discountPrice": 5099,
+      "images": [
+        "/images/asics-gel-contend-9.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 30,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 80,
+      "name": "ASICS Gel-Excite 11",
+      "brand": "ASICS",
+      "category": "Running",
+      "description": "ASICS Gel-Excite 11 footwear. Sample product listing for the SneakerX study project.",
+      "price": 6999,
+      "discountPrice": 5949,
+      "images": [
+        "/images/asics-gel-excite-11.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 37,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 81,
+      "name": "Vans Old Skool",
+      "brand": "Vans",
+      "category": "Lifestyle",
+      "description": "Vans Old Skool footwear. Sample product listing for the SneakerX study project.",
+      "price": 6999,
+      "discountPrice": 5949,
+      "images": [
+        "/images/vans-old-skool.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 44,
+      "featured": true,
+      "status": "active"
+    },
+    {
+      "id": 82,
+      "name": "Vans Authentic",
+      "brand": "Vans",
+      "category": "Lifestyle",
+      "description": "Vans Authentic footwear. Sample product listing for the SneakerX study project.",
+      "price": 4999,
+      "discountPrice": 4249,
+      "images": [
+        "/images/vans-authentic.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 10,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 83,
+      "name": "Vans Sk8-Hi",
+      "brand": "Vans",
+      "category": "Lifestyle",
+      "description": "Vans Sk8-Hi footwear. Sample product listing for the SneakerX study project.",
+      "price": 7499,
+      "discountPrice": 6374,
+      "images": [
+        "/images/vans-sk8-hi.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 17,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 84,
+      "name": "Vans Knu Skool",
+      "brand": "Vans",
+      "category": "Lifestyle",
+      "description": "Vans Knu Skool footwear. Sample product listing for the SneakerX study project.",
+      "price": 7999,
+      "discountPrice": 6799,
+      "images": [
+        "/images/vans-knu-skool.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 24,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 85,
+      "name": "Fila Disruptor II",
+      "brand": "Fila",
+      "category": "Lifestyle",
+      "description": "Fila Disruptor II footwear. Sample product listing for the SneakerX study project.",
+      "price": 6999,
+      "discountPrice": 5949,
+      "images": [
+        "/images/fila-disruptor-ii.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 31,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 86,
+      "name": "Fila Ray Tracer",
+      "brand": "Fila",
+      "category": "Lifestyle",
+      "description": "Fila Ray Tracer footwear. Sample product listing for the SneakerX study project.",
+      "price": 5999,
+      "discountPrice": 5099,
+      "images": [
+        "/images/fila-ray-tracer.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 38,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 87,
+      "name": "Under Armour Court Legacy",
+      "brand": "Under Armour",
+      "category": "Lifestyle",
+      "description": "Under Armour Court Legacy footwear. Sample product listing for the SneakerX study project.",
+      "price": 5499,
+      "discountPrice": 4674,
+      "images": [
+        "/images/under-armour-court-legacy.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 45,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 88,
+      "name": "Under Armour HOVR Sonic 6",
+      "brand": "Under Armour",
+      "category": "Running",
+      "description": "Under Armour HOVR Sonic 6 footwear. Sample product listing for the SneakerX study project.",
+      "price": 11999,
+      "discountPrice": 10199,
+      "images": [
+        "/images/under-armour-hovr-sonic-6.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 11,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 89,
+      "name": "Under Armour Charged Assert 10",
+      "brand": "Under Armour",
+      "category": "Running",
+      "description": "Under Armour Charged Assert 10 footwear. Sample product listing for the SneakerX study project.",
+      "price": 5999,
+      "discountPrice": 5099,
+      "images": [
+        "/images/under-armour-charged-assert-10.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 18,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 90,
+      "name": "On Cloud 5",
+      "brand": "On",
+      "category": "Running",
+      "description": "On Cloud 5 footwear. Sample product listing for the SneakerX study project.",
+      "price": 13999,
+      "discountPrice": 11899,
+      "images": [
+        "/images/on-cloud-5.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 25,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 91,
+      "name": "On Cloudmonster 2",
+      "brand": "On",
+      "category": "Running",
+      "description": "On Cloudmonster 2 footwear. Sample product listing for the SneakerX study project.",
+      "price": 18999,
+      "discountPrice": 16149,
+      "images": [
+        "/images/on-cloudmonster-2.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 32,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 92,
+      "name": "On Cloud 2000",
+      "brand": "On",
+      "category": "Running",
+      "description": "On Cloud 2000 footwear. Sample product listing for the SneakerX study project.",
+      "price": 15999,
+      "discountPrice": 13599,
+      "images": [
+        "/images/on-cloud-2000.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 39,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 93,
+      "name": "Crocs Classic Clog",
+      "brand": "Crocs",
+      "category": "Clogs",
+      "description": "Crocs Classic Clog footwear. Sample product listing for the SneakerX study project.",
+      "price": 4495,
+      "discountPrice": 3821,
+      "images": [
+        "/images/crocs-classic-clog.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 46,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 94,
+      "name": "Crocs Echo Clog",
+      "brand": "Crocs",
+      "category": "Clogs",
+      "description": "Crocs Echo Clog footwear. Sample product listing for the SneakerX study project.",
+      "price": 6995,
+      "discountPrice": 5946,
+      "images": [
+        "/images/crocs-echo-clog.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 12,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 95,
+      "name": "Crocs Street 720",
+      "brand": "Crocs",
+      "category": "Clogs",
+      "description": "Crocs Street 720 footwear. Sample product listing for the SneakerX study project.",
+      "price": 5995,
+      "discountPrice": 5096,
+      "images": [
+        "/images/crocs-street-720.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 19,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 96,
+      "name": "Airwalk Classic",
+      "brand": "Airwalk",
+      "category": "Lifestyle",
+      "description": "Airwalk Classic footwear. Sample product listing for the SneakerX study project.",
+      "price": 3499,
+      "discountPrice": 2974,
+      "images": [
+        "/images/airwalk-classic.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 26,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 97,
+      "name": "Skechers D'Lites",
+      "brand": "Skechers",
+      "category": "Lifestyle",
+      "description": "Skechers D'Lites footwear. Sample product listing for the SneakerX study project.",
+      "price": 6999,
+      "discountPrice": 5949,
+      "images": [
+        "/images/skechers-dlites.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 33,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 98,
+      "name": "Skechers GO WALK Flex",
+      "brand": "Skechers",
+      "category": "Walking",
+      "description": "Skechers GO WALK Flex footwear. Sample product listing for the SneakerX study project.",
+      "price": 5499,
+      "discountPrice": 4674,
+      "images": [
+        "/images/skechers-go-walk-flex.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 40,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 99,
+      "name": "Skechers Arch Fit 2.0",
+      "brand": "Skechers",
+      "category": "Walking",
+      "description": "Skechers Arch Fit 2.0 footwear. Sample product listing for the SneakerX study project.",
+      "price": 7999,
+      "discountPrice": 6799,
+      "images": [
+        "/images/skechers-arch-fit-2.0.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 47,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "id": 100,
+      "name": "Skechers Uno Stand on Air",
+      "brand": "Skechers",
+      "category": "Lifestyle",
+      "description": "Skechers Uno Stand on Air footwear. Sample product listing for the SneakerX study project.",
+      "price": 6999,
+      "discountPrice": 5949,
+      "images": [
+        "/images/skechers-uno-stand-on-air.jpg"
+      ],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stock": 13,
+      "featured": false,
+      "status": "active"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Lifestyle"
+    },
+    {
+      "id": 2,
+      "name": "Running"
+    },
+    {
+      "id": 3,
+      "name": "Basketball"
+    },
+    {
+      "id": 4,
+      "name": "Training"
+    },
+    {
+      "id": 5,
+      "name": "Walking"
+    },
+    {
+      "id": 6,
+      "name": "Clogs"
+    }
+  ]
+}

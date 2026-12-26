@@ -1,0 +1,122 @@
+{
+  "admins": [
+    {
+      "id": "admin-1",
+      "name": "Sreerag",
+      "role": "Administrator",
+      "email": "sreeragsarathg@gmail.com",
+      "password": "sreerag321",
+      "status": "active",
+      "lastLogin": "2026-12-26T07:22:09.444Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "member-1798216888546",
+      "name": "Sreerag",
+      "email": "sreeragsarathg@gmail.com",
+      "password": "sreerag321",
+      "phone": "+91 9188752070",
+      "city": "Mumbai",
+      "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2248%22%20fill%3D%22%23B6FF2E%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2257%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2232%22%20fill%3D%22%23070709%22%3ESR%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "joinedAt": "25 Dec 2026",
+      "totalOrders": 0,
+      "totalSpent": 0,
+      "status": "active",
+      "preferredSize": 9,
+      "addresses": [
+        {
+          "id": "addr-default",
+          "label": "Default · Home",
+          "street": "402, Pali Hill Residences, Bandra West",
+          "city": "Mumbai",
+          "state": "Maharashtra",
+          "pin": "400050",
+          "isDefault": true
+        },
+        {
+          "id": "addr-1798218792212",
+          "label": "Home",
+          "street": "padinjakkara(H) valambur po anghadippuram",
+          "city": "perithalmanna",
+          "state": "Kerala",
+          "pin": "679325",
+          "isDefault": false
+        }
+      ]
+    }
+  ],
+  "orders": [],
+  "activities": [
+    {
+      "id": "act-1798216888617-9",
+      "type": "login",
+      "userId": "member-1798216888546",
+      "userName": "Sreerag",
+      "userEmail": "sreeragsarathg@gmail.com",
+      "productId": null,
+      "productName": null,
+      "detail": "Signed in via Member Portal",
+      "device": "Desktop · Web",
+      "ip": "103.21.164.18",
+      "timestamp": "2026-12-25T16:41:28.617Z"
+    }
+  ],
+  "cart": [
+    {
+      "id": "3--8--standard",
+      "productId": 3,
+      "size": 8,
+      "colorway": "Standard",
+      "quantity": 2
+    }
+  ],
+  "wishlist": [
+    {
+      "id": "1",
+      "productId": 1,
+      "size": 8,
+      "colorway": "Standard"
+    },
+    {
+      "id": "4",
+      "productId": 4,
+      "size": 8,
+      "colorway": "Standard"
+    }
+  ],
+  "coupons": [
+    {
+      "id": "SNEAKERX10",
+      "code": "SNEAKERX10",
+      "discountRate": 0.1,
+      "description": "10% Member Discount",
+      "active": true,
+      "usageCount": 412,
+      "minOrderValue": 3000
+    },
+    {
+      "id": "DROP20",
+      "code": "DROP20",
+      "discountRate": 0.2,
+      "description": "20% Archive Drop VIP",
+      "active": true,
+      "usageCount": 128,
+      "minOrderValue": 5000
+    }
+  ],
+  "subscribers": [],
+  "settings": {
+    "id": "store-config",
+    "brandName": "SNEAKERX",
+    "tagline": "STEP INTO YOUR STYLE",
+    "supportEmail": "concierge@sneakerx.in",
+    "lowStockThreshold": 15,
+    "freeShippingThreshold": 5000,
+    "gstRate": 18,
+    "autoPublishDrops": true,
+    "adminName": "Sreerag",
+    "adminRole": "Administrator",
+    "adminEmail": "sreeragsarathg@gmail.com"
+  }
+}
