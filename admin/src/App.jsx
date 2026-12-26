@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { fetchCategories, fetchProducts } from './store/slices/catalogSlice.js';
-import { fetchAdminData } from './store/slices/adminSlice.js';
+import { adminLogout, fetchAdminData } from './store/slices/adminSlice.js';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 import AdminVaultPage from './pages/admin/AdminVaultPage';
 import AdminProductsPage from './pages/admin/AdminProductsPage';
@@ -23,6 +23,13 @@ export default function App() {
     dispatch(fetchProducts());
     dispatch(fetchCategories());
     dispatch(fetchAdminData());
+
+    const handleUnauthorized = () => {
+      dispatch(adminLogout());
+    };
+    window.addEventListener('sneakerx:admin-unauthorized', handleUnauthorized);
+    return () =>
+      window.removeEventListener('sneakerx:admin-unauthorized', handleUnauthorized);
   }, [dispatch]);
 
   return (

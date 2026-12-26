@@ -18,7 +18,10 @@ import {
   getTotalStock,
 } from '../../utils/productHelpers.js';
 
-const USER_URL = import.meta.env.VITE_USER_URL || 'http://localhost:5173';
+const RAW_USER_URL = String(import.meta.env.VITE_USER_URL || '')
+  .trim()
+  .replace(/\/+$/, '');
+const USER_URL = RAW_USER_URL || (import.meta.env.DEV ? 'http://localhost:5173' : '');
 const VAULT_CAP = 50;
 
 /** Dedicated Admin Limited Edition Vault curation room matching storefront Dark Vault aesthetic. */
@@ -135,17 +138,19 @@ export default function AdminVaultPage() {
             </div>
           </div>
 
-          <a
-            href={`${USER_URL}/limited-edition`}
-            target="_blank"
-            rel="noreferrer"
-            className="relative z-10 inline-flex items-center justify-center gap-2 bg-[#F3EBDD] text-[#251B1D] border border-[#F3EBDD] px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] hover:bg-white transition-colors shrink-0"
-          >
-            <span>Preview Live Vault</span>
-            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-              open_in_new
-            </span>
-          </a>
+          {USER_URL ? (
+            <a
+              href={`${USER_URL}/limited-edition`}
+              target="_blank"
+              rel="noreferrer"
+              className="relative z-10 inline-flex items-center justify-center gap-2 bg-[#F3EBDD] text-[#251B1D] border border-[#F3EBDD] px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] hover:bg-white transition-colors shrink-0"
+            >
+              <span>Preview Live Vault</span>
+              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                open_in_new
+              </span>
+            </a>
+          ) : null}
         </section>
 
         {/* Active Vault Drops Grid */}

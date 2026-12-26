@@ -15,8 +15,8 @@ export default function LoginSignupPage() {
   const { isAuthenticated, profile } = useSelector(selectUser);
 
   const [mode, setMode] = useState('login');
-  const [loginEmail, setLoginEmail] = useState('sreeragsarathg@gmail.com');
-  const [loginPassword, setLoginPassword] = useState('sreerag321');
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
   const [signupName, setSignupName] = useState('');
   const [signupEmail, setSignupEmail] = useState('');
   const [signupPassword, setSignupPassword] = useState('');
@@ -76,26 +76,11 @@ export default function LoginSignupPage() {
     }
   };
 
-  const handleGoogleAuth = async () => {
-    setAuthError('');
-    const user = await dispatch(
-      registerOrSignInUser({
-        name: profile.name || 'Sreerag',
-        email: profile.email || 'sreeragsarathg@gmail.com',
-        skipPassword: true,
-      })
-    ).unwrap();
-    dispatch(
-      logUserActivity({
-        type: 'login',
-        userId: user?.id,
-        userName: user?.name,
-        userEmail: user?.email,
-        detail: 'Signed in via Google OAuth',
-      })
+  const handleGoogleAuth = () => {
+    setAuthError(
+      'Google OAuth is not configured for this environment. Please sign in or register with email and password.'
     );
-    dispatch(showToast('Signed in with Google'));
-    navigate('/profile');
+    dispatch(showToast('Please sign in with email and password'));
   };
 
   return (
@@ -170,7 +155,7 @@ export default function LoginSignupPage() {
                     required
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
-                    placeholder="sreeragsarathg@gmail.com"
+                    placeholder="you@example.com"
                     className="rounded border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   />
                 </label>
@@ -252,7 +237,7 @@ export default function LoginSignupPage() {
                     required
                     value={signupName}
                     onChange={(e) => setSignupName(e.target.value)}
-                    placeholder="Sreerag"
+                    placeholder="Alex Rivera"
                     className="rounded border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   />
                 </label>
@@ -266,7 +251,7 @@ export default function LoginSignupPage() {
                     required
                     value={signupEmail}
                     onChange={(e) => setSignupEmail(e.target.value)}
-                    placeholder="sreeragsarathg@gmail.com"
+                    placeholder="you@example.com"
                     className="rounded border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   />
                 </label>

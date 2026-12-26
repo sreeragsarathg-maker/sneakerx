@@ -16,7 +16,10 @@ import {
 import { showToast } from '../../store/slices/uiSlice.js';
 import Toast from '../Toast.jsx';
 
-const USER_URL = import.meta.env.VITE_USER_URL || 'http://localhost:5173';
+const RAW_USER_URL = String(import.meta.env.VITE_USER_URL || '')
+  .trim()
+  .replace(/\/+$/, '');
+const USER_URL = RAW_USER_URL || (import.meta.env.DEV ? 'http://localhost:5173' : '');
 
 const NAV_ITEMS = [
   { to: '/', label: 'Dashboard', icon: 'space_dashboard', end: true },
@@ -50,10 +53,10 @@ export default function AdminLayout({ title, subtitle, children }) {
   const [authError, setAuthError] = useState('');
 
   useEffect(() => {
-    if (status === 'idle') {
+    if (adminAuthenticated && status === 'idle') {
       dispatch(fetchAdminData());
     }
-  }, [status, dispatch]);
+  }, [adminAuthenticated, status, dispatch]);
 
   useEffect(() => {
     setSidebarOpen(false);
@@ -62,7 +65,7 @@ export default function AdminLayout({ title, subtitle, children }) {
   const handleRefresh = () => {
     dispatch(fetchProducts());
     dispatch(fetchAdminData());
-    dispatch(showToast('Synced live telemetry from JSON Server'));
+    dispatch(showToast('Synced live store telemetry'));
   };
 
   const handleLogout = () => {
@@ -102,12 +105,14 @@ export default function AdminLayout({ title, subtitle, children }) {
                 VAULT ADMIN
               </span>
             </div>
-            <a
-              href={USER_URL}
-              className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D6CBBB] hover:text-[#F3EBDD] border-b border-transparent hover:border-[#F3EBDD]"
-            >
-              Storefront →
-            </a>
+            {USER_URL ? (
+              <a
+                href={USER_URL}
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D6CBBB] hover:text-[#F3EBDD] border-b border-transparent hover:border-[#F3EBDD]"
+              >
+                Storefront →
+              </a>
+            ) : null}
           </div>
 
           <div className="relative z-10">
@@ -327,16 +332,30 @@ export default function AdminLayout({ title, subtitle, children }) {
           </div>
 
           <div className={`grid gap-2 ${desktopCollapsed ? 'grid-cols-2 lg:grid-cols-1' : 'grid-cols-2'}`}>
-            <a
-              href={USER_URL}
-              title="Open Storefront"
-              className="inline-flex items-center justify-center gap-1.5 border border-[#F3EBDD]/20 bg-[#21171A]/80 py-2 font-mono text-[11px] uppercase tracking-wider text-[#F3EBDD] hover:border-[#F3EBDD] hover:bg-[#541C2A]/45 transition-colors"
-            >
-              <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                storefront
-              </span>
-              <span className={desktopCollapsed ? 'lg:hidden' : ''}>Store</span>
-            </a>
+            {USER_URL ? (
+              <a
+                href={USER_URL}
+                title="Open Storefront"
+                className="inline-flex items-center justify-center gap-1.5 border border-[#F3EBDD]/20 bg-[#21171A]/80 py-2 font-mono text-[11px] uppercase tracking-wider text-[#F3EBDD] hover:border-[#F3EBDD] hover:bg-[#541C2A]/45 transition-colors"
+              >
+                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                  storefront
+                </span>
+                <span className={desktopCollapsed ? 'lg:hidden' : ''}>Store</span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => dispatch(showToast('Set VITE_USER_URL to link storefront'))}
+                title="Set VITE_USER_URL in environment variables"
+                className="inline-flex items-center justify-center gap-1.5 border border-[#F3EBDD]/15 bg-[#21171A]/40 py-2 font-mono text-[11px] uppercase tracking-wider text-[#D6CBBB]/60"
+              >
+                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                  storefront
+                </span>
+                <span className={desktopCollapsed ? 'lg:hidden' : ''}>Store</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={handleLogout}

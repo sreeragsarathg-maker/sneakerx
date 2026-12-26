@@ -1,10 +1,15 @@
 import { createAsyncThunk, createSelector, createSlice } from '@reduxjs/toolkit';
-import { api } from '../../api/client.js';
+import { api, getAdminToken, setAdminToken } from '../../api/client.js';
 import { getSellingPrice, getTotalStock } from '../../utils/productHelpers.js';
 
 export const fetchAdminData = createAsyncThunk(
   'admin/fetchAdminData',
   async () => {
+    const token = getAdminToken();
+    if (!token) {
+      const settings = await api.get('/settings').catch(() => null);
+      return { unauthenticated: true, settings };
+    }
     const [admins, customers, orders, activities, coupons, settings] =
       await Promise.all([
         api.get('/admins').catch(() => []),
@@ -14,37 +19,32 @@ export const fetchAdminData = createAsyncThunk(
         api.get('/coupons'),
         api.get('/settings').catch(() => null),
       ]);
-    return { admins, customers, orders, activities, coupons, settings };
+    return {
+      unauthenticated: false,
+      admins,
+      customers,
+      orders,
+      activities,
+      coupons,
+      settings,
+    };
   }
 );
 
 export const authenticateAdmin = createAsyncThunk(
   'admin/authenticateAdmin',
-  async ({ email, password }) => {
-    const admins = await api.get('/admins').catch(() => []);
+  async ({ email, password }, { dispatch }) => {
     const enteredEmail = String(email || '').trim().toLowerCase();
-    const list = Array.isArray(admins) ? admins : [];
-    const matched = list.find(
-      (a) => String(a.email || '').trim().toLowerCase() === enteredEmail
-    );
-
-    if (!matched) {
-      throw new Error('Invalid administrator email.');
+    const res = await api.post('/auth/admin/login', {
+      email: enteredEmail,
+      password,
+    });
+    if (!res?.token || !res?.admin) {
+      throw new Error('Authentication failed.');
     }
-    if (matched.status === 'blocked') {
-      throw new Error('Administrator account is blocked.');
-    }
-    if (String(password || '') !== String(matched.password || '')) {
-      throw new Error('Incorrect administrator password.');
-    }
-
-    const updated = await api
-      .patch(`/admins/${matched.id}`, {
-        lastLogin: new Date().toISOString(),
-      })
-      .catch(() => matched);
-
-    return updated;
+    setAdminToken(res.token);
+    dispatch(fetchAdminData());
+    return res.admin;
   }
 );
 
@@ -134,20 +134,14 @@ export const saveAdminSettings = createAsyncThunk(
 const ADMIN_SESSION_KEY = 'sneakerx_admin_auth';
 
 function readStoredAdminAuth() {
-  try {
-    return typeof sessionStorage !== 'undefined' &&
-      sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
-  } catch {
-    return false;
-  }
+  return Boolean(getAdminToken());
 }
 
 function writeStoredAdminAuth(isAuthed) {
   try {
     if (typeof sessionStorage === 'undefined') return;
-    if (isAuthed) {
-      sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
-    } else {
+    if (!isAuthed) {
+      setAdminToken(null);
       sessionStorage.removeItem(ADMIN_SESSION_KEY);
     }
   } catch {
@@ -171,9 +165,9 @@ const initialState = {
     freeShippingThreshold: 5000,
     gstRate: 18,
     autoPublishDrops: true,
-    adminName: 'Sreerag',
+    adminName: 'Administrator',
     adminRole: 'Administrator',
-    adminEmail: 'sreeragsarathg@gmail.com',
+    adminEmail: 'admin@sneakerx.in',
   },
   adminAuthenticated: readStoredAdminAuth(),
   status: 'idle',
@@ -187,11 +181,15 @@ const adminSlice = createSlice({
     adminLogout(state) {
       state.adminAuthenticated = false;
       state.currentAdmin = null;
+      state.admins = [];
+      state.customers = [];
+      state.orders = [];
+      state.activities = [];
+      state.status = 'idle';
       writeStoredAdminAuth(false);
     },
     adminLogin(state) {
       state.adminAuthenticated = true;
-      writeStoredAdminAuth(true);
     },
   },
   extraReducers: (builder) => {
@@ -201,9 +199,23 @@ const adminSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchAdminData.fulfilled, (state, action) => {
+        const {
+          unauthenticated,
+          admins,
+          customers,
+          orders,
+          activities,
+          coupons,
+          settings,
+        } = action.payload || {};
+        if (unauthenticated) {
+          state.status = 'idle';
+          if (settings && typeof settings === 'object') {
+            state.settings = { ...state.settings, ...settings };
+          }
+          return;
+        }
         state.status = 'succeeded';
-        const { admins, customers, orders, activities, coupons, settings } =
-          action.payload || {};
         state.admins = Array.isArray(admins) ? admins : [];
         if (state.admins[0]) {
           state.currentAdmin = state.admins[0];

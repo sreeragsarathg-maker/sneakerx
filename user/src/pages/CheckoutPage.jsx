@@ -46,22 +46,23 @@ export default function CheckoutPage() {
   const { currentUserId, profile, addresses } = useSelector(selectUser);
 
   const defaultAddr = addresses[0] || {
-    street: '402, Pali Hill Residences, Bandra West',
-    city: 'Mumbai',
-    state: 'Maharashtra',
-    pin: '400050',
+    street: '',
+    city: '',
+    state: '',
+    pin: '',
   };
-  const nameParts = (profile.name || 'Sreerag').split(' ');
+  const hasRealName = Boolean(profile.email && profile.name);
+  const nameParts = hasRealName ? profile.name.split(' ') : [];
 
   const [formState, setFormState] = useState({
-    email: profile.email || 'sreeragsarathg@gmail.com',
-    phone: profile.phone || '+91 98204 51290',
-    firstName: nameParts[0] || 'Sreerag',
+    email: profile.email || '',
+    phone: profile.phone || '',
+    firstName: nameParts[0] || '',
     lastName: nameParts.slice(1).join(' ') || '',
-    street: defaultAddr.street,
-    city: defaultAddr.city,
-    state: defaultAddr.state,
-    pin: defaultAddr.pin,
+    street: defaultAddr.street || '',
+    city: defaultAddr.city || '',
+    state: defaultAddr.state || '',
+    pin: defaultAddr.pin || '',
   });
 
   const [paymentMethod, setPaymentMethod] = useState(PAYMENT_METHODS[0].id);

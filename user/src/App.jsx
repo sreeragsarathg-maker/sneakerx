@@ -4,7 +4,7 @@ import { useDispatch } from 'react-redux';
 import { fetchCategories, fetchProducts } from './store/slices/catalogSlice.js';
 import { fetchCart, fetchCoupons } from './store/slices/cartSlice.js';
 import { fetchWishlist } from './store/slices/wishlistSlice.js';
-import { fetchUserData } from './store/slices/userSlice.js';
+import { fetchUserData, logout } from './store/slices/userSlice.js';
 import HomePage from './pages/HomePage';
 import LimitedEditionPage from './pages/LimitedEditionPage';
 import ShopCatalogPage from './pages/ShopCatalogPage';
@@ -38,6 +38,13 @@ export default function App() {
     dispatch(fetchWishlist());
     dispatch(fetchCoupons());
     dispatch(fetchUserData());
+
+    const handleUnauthorized = () => {
+      dispatch(logout());
+    };
+    window.addEventListener('sneakerx:user-unauthorized', handleUnauthorized);
+    return () =>
+      window.removeEventListener('sneakerx:user-unauthorized', handleUnauthorized);
   }, [dispatch]);
 
   return (

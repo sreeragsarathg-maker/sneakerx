@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import { api } from '../../api/client.js';
 import AdminLayout from '../../components/admin/AdminLayout.jsx';
 import SneakerImage from '../../components/SneakerImage.jsx';
 import { ALL_SIZES, DEFAULT_CATEGORIES } from '../../data/products.js';
@@ -116,13 +117,30 @@ export default function AdminAddProductPage() {
 
   const handleImageUpload = (slotIndex, file) => {
     if (!file) return;
+    if (file.size > 2.5 * 1024 * 1024) {
+      dispatch(showToast('Image must be under 2.5 MB'));
+      return;
+    }
     const reader = new FileReader();
-    reader.onload = () => {
-      setImages((prev) => {
-        const next = [...prev];
-        next[slotIndex] = String(reader.result || '');
-        return next;
-      });
+    reader.onload = async () => {
+      const dataUrl = String(reader.result || '');
+      try {
+        const res = await api.uploadImage(dataUrl, file.name);
+        setImages((prev) => {
+          const next = [...prev];
+          next[slotIndex] = res?.url || dataUrl;
+          return next;
+        });
+        dispatch(
+          showToast(
+            res?.provider === 'cloudinary'
+              ? 'Image uploaded to Cloudinary CDN'
+              : 'Image ready'
+          )
+        );
+      } catch (err) {
+        dispatch(showToast(err?.message || 'Image upload failed'));
+      }
     };
     reader.readAsDataURL(file);
   };
