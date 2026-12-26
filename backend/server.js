@@ -25,9 +25,19 @@ if (IS_PROD && !JWT_CONFIGURED) {
   );
 }
 
-// Persistent disk path (set DATA_DIR=/var/data on Render persistent disk; defaults to backend/ locally)
-const DATA_DIR = process.env.DATA_DIR
-  ? path.resolve(process.env.DATA_DIR)
+// Persistent storage path (Railway Volume mount via DATA_DIR=/data or auto RAILWAY_VOLUME_MOUNT_PATH; defaults to backend/ locally)
+const RESOLVED_DATA_DIR =
+  process.env.DATA_DIR || process.env.RAILWAY_VOLUME_MOUNT_PATH || '';
+const HAS_PERSISTENT_VOLUME = Boolean(RESOLVED_DATA_DIR);
+
+if (IS_PROD && !HAS_PERSISTENT_VOLUME) {
+  console.error(
+    '[WARN] DATA_DIR / RAILWAY_VOLUME_MOUNT_PATH is not set in production. Mount a Railway Volume (e.g. /data) and set DATA_DIR=/data so database writes persist across redeploys.'
+  );
+}
+
+const DATA_DIR = HAS_PERSISTENT_VOLUME
+  ? path.resolve(RESOLVED_DATA_DIR)
   : __dirname;
 
 const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
@@ -332,7 +342,7 @@ server.get('/', (_req, res) => {
   });
 });
 
-// Health endpoint for Render health checks and uptime monitors
+// Health endpoint for Railway health checks and uptime monitors
 server.get('/health', (_req, res) => {
   syncFromDiskIfChanged(PRODUCTS_FILE, catalogRouter);
   syncFromDiskIfChanged(DB_FILE, appRouter);
@@ -343,7 +353,8 @@ server.get('/health', (_req, res) => {
     service: 'sneakerx-backend',
     environment: NODE_ENV,
     jwtConfigured: JWT_CONFIGURED,
-    storageMode: DATA_DIR === __dirname ? 'local-json' : 'persistent-volume',
+    persistentVolumeMounted: HAS_PERSISTENT_VOLUME,
+    storageMode: HAS_PERSISTENT_VOLUME ? 'persistent-volume' : 'local-json',
     uptimeSeconds: Math.round(process.uptime()),
     productsCount: products.length,
     timestamp: new Date().toISOString(),
