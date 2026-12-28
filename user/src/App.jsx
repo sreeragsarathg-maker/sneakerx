@@ -14,7 +14,6 @@ import ShoppingCartPage from './pages/ShoppingCartPage';
 import CheckoutPage from './pages/CheckoutPage';
 import LoginSignupPage from './pages/LoginSignupPage';
 import ProfileOrdersPage from './pages/ProfileOrdersPage';
-import FallingSneakers from './components/FallingSneakers.jsx';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -50,7 +49,6 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollManager />
-      <FallingSneakers />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/limited-edition" element={<LimitedEditionPage />} />

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import Layout from '../components/Layout.jsx';
+import FallingSneakers from '../components/FallingSneakers.jsx';
 import VaultSpotlightStage from '../components/limited/VaultSpotlightStage.jsx';
 import VaultEditionCard from '../components/limited/VaultEditionCard.jsx';
 import {
@@ -158,6 +159,7 @@ export default function LimitedEditionPage() {
 
   return (
     <Layout footerVariant="compact">
+      <FallingSneakers />
       <main className="flex-1 bg-[#160F11] text-[#F3EBDD] border-b border-[#F3EBDD]/10">
         {/* Top Vault Telemetry Banner */}
         <section className="relative z-10 border-b border-[#F3EBDD]/15 bg-gradient-to-r from-[#251B1D]/95 via-[#541C2A]/65 to-[#251B1D]/95">
