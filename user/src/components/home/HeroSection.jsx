@@ -108,15 +108,7 @@ export default function HeroSection({ products = [], onShopNow }) {
             className="absolute inset-0 w-full h-full object-contain"
           />
         )}
-        {/* Soft bottom feather blending mobile image stage into lower writing section */}
-        <div className="lg:hidden absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#3A131E] to-transparent" />
       </div>
-
-      {/* Desktop Burgundy-Espresso atmospheric scrim for Warm Ivory typography contrast */}
-      <div
-        className="hidden lg:block hero-campaign-veil absolute inset-0 z-[1] pointer-events-none"
-        aria-hidden="true"
-      />
 
       {/* Editorial Writing Section: sits BELOW image on smaller screens, left overlay on desktop (1024px+) */}
       <div className="relative z-20 max-w-[1680px] mx-auto w-full px-4 sm:px-gutter-lg lg:px-page-margin pt-6 pb-8 sm:pt-8 sm:pb-10 lg:pt-12 lg:pb-12 bg-gradient-to-b from-[#3A131E] via-[#4C1A28] to-[#251B1D] lg:bg-none grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
@@ -149,7 +141,7 @@ export default function HeroSection({ products = [], onShopNow }) {
             <Link
               to="/shop"
               onClick={() => dispatch(applyPresetFilter({}))}
-              className="inline-flex items-center justify-center bg-[#251B1D]/65 backdrop-blur-sm text-[#F3EBDD] h-12 sm:h-14 lg:h-16 px-3 rounded-none border border-[#F3EBDD]/80 font-body text-label-lg lg:text-[16px] transition-colors duration-state-change ease-state-change hover:bg-[#541C2A]/85 hover:border-[#F3EBDD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EBDD]"
+              className="inline-flex items-center justify-center bg-[#251B1D]/65 text-[#F3EBDD] h-12 sm:h-14 lg:h-16 px-3 rounded-none border border-[#F3EBDD]/80 font-body text-label-lg lg:text-[16px] transition-colors duration-state-change ease-state-change hover:bg-[#541C2A]/85 hover:border-[#F3EBDD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EBDD]"
             >
               <span>Explore collection</span>
             </Link>
@@ -185,7 +177,7 @@ export default function HeroSection({ products = [], onShopNow }) {
       {currentProduct && (
         <Link
           to={`/product/${currentProduct.id}`}
-          className="hidden lg:inline-flex absolute bottom-6 right-8 z-20 items-center gap-2.5 bg-[#251B1D]/85 backdrop-blur-md border border-[#F3EBDD]/35 px-3.5 py-2 rounded-none text-[#F3EBDD] hover:border-[#F3EBDD] transition-colors"
+          className="hidden lg:inline-flex absolute bottom-6 right-8 z-20 items-center gap-2.5 bg-[#251B1D]/85 border border-[#F3EBDD]/35 px-3.5 py-2 rounded-none text-[#F3EBDD] hover:border-[#F3EBDD] transition-colors"
         >
           <span className="font-label text-[11px] uppercase text-[#F3EBDD] font-bold tabular-nums shrink-0">
             {String(activeSlide + 1).padStart(2, '0')} / {String(syncedSlides.length).padStart(2, '0')}

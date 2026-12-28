@@ -33,39 +33,6 @@ body {
   display: none !important;
 }
 
-/* Editorial Stitch Hero Burgundy & Espresso campaign scrims + cutout blending */
-.hero-campaign-veil-mobile {
-  background: linear-gradient(
-    180deg,
-    rgba(37, 27, 29, 0.88) 0%,
-    rgba(54, 18, 28, 0.68) 36%,
-    rgba(84, 28, 42, 0.14) 62%,
-    rgba(37, 27, 29, 0.35) 100%
-  );
-}
-
-.hero-campaign-veil {
-  background: linear-gradient(
-    90deg,
-    rgba(55, 8, 22, 0.92) 0%,
-    rgba(65, 10, 25, 0.89) 23%,
-    rgba(73, 12, 28, 0.8) 37%,
-    rgba(73, 12, 28, 0.45) 48%,
-    rgba(73, 12, 28, 0.12) 59%,
-    rgba(73, 12, 28, 0) 70%
-  );
-}
-
-.hero-campaign-veil::before {
-  content: '';
-  position: absolute;
-  inset: 0 40% 0 0;
-  -webkit-backdrop-filter: blur(0.5px);
-  backdrop-filter: blur(0.5px);
-  -webkit-mask-image: linear-gradient(to right, black 30%, transparent);
-  mask-image: linear-gradient(to right, black 30%, transparent);
-}
-
 .hero-cutout-blend {
   filter: sepia(0.14) saturate(1.06) brightness(0.92) contrast(1.04) hue-rotate(-3deg)
     drop-shadow(0 20px 24px rgba(18, 8, 10, 0.54))

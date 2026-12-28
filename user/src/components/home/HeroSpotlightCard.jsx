@@ -62,7 +62,7 @@ export default function HeroSpotlightCard({ products = [] }) {
       </div>
 
       {/* Floating glass card */}
-      <div className="group relative bg-[#251B1D]/55 backdrop-blur-md border border-[#F3EBDD]/25 rounded-none p-4 xl:p-5 shadow-[0_24px_48px_rgba(18,8,10,0.48),0_0_38px_rgba(84,28,42,0.45)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:bg-[#251B1D]/68 hover:border-[#F3EBDD]/55 hover:shadow-[0_30px_54px_rgba(18,8,10,0.58),0_0_46px_rgba(84,28,42,0.62)]">
+      <div className="group relative bg-[#251B1D]/55 border border-[#F3EBDD]/25 rounded-none p-4 xl:p-5 shadow-[0_24px_48px_rgba(18,8,10,0.48),0_0_38px_rgba(84,28,42,0.45)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:bg-[#251B1D]/68 hover:border-[#F3EBDD]/55 hover:shadow-[0_30px_54px_rgba(18,8,10,0.58),0_0_46px_rgba(84,28,42,0.62)]">
         {/* Subtle burgundy ambient card glow */}
         <div
           aria-hidden="true"
