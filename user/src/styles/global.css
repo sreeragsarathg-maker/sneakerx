@@ -208,3 +208,18 @@ body {
     linear-gradient(to bottom, rgba(243, 235, 221, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
 }
+@media (any-pointer: fine) {
+  html {
+    --shoe-cursor: url('./sneaker.svg') 1 12;
+    cursor: var(--shoe-cursor), auto;
+  }
+
+  :where(a[href], button:enabled, [role="button"], select:enabled, input[type="checkbox"], input[type="radio"]),
+  .cursor-pointer {
+    cursor: var(--shoe-cursor), pointer;
+  }
+
+  :where(input, textarea, [contenteditable="true"]) {
+    cursor: text;
+  }
+}
