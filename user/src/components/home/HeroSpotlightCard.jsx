@@ -32,7 +32,7 @@ export default function HeroSpotlightCard({ products = [] }) {
   return (
     <aside
       aria-label="Featured drop spotlight"
-      className="hidden lg:block absolute right-5 xl:right-8 2xl:right-12 top-[26%] xl:top-[24%] z-20 w-[198px] xl:w-[236px] 2xl:w-[260px]"
+      className="hidden lg:block absolute right-5 xl:right-8 2xl:right-12 top-[26%] xl:top-[24%] z-20 w-[198px] xl:w-[236px] 2xl:w-[260px] origin-right scale-90"
     >
       {/* Rotating circular NEW SEASON stamp badge */}
       <div

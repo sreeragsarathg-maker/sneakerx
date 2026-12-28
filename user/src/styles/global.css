@@ -47,11 +47,23 @@ body {
 .hero-campaign-veil {
   background: linear-gradient(
     90deg,
-    rgba(37, 27, 29, 0.9) 0%,
-    rgba(54, 18, 28, 0.7) 24%,
-    rgba(84, 28, 42, 0.28) 42%,
-    rgba(84, 28, 42, 0) 60%
+    rgba(55, 8, 22, 0.92) 0%,
+    rgba(65, 10, 25, 0.89) 23%,
+    rgba(73, 12, 28, 0.8) 37%,
+    rgba(73, 12, 28, 0.45) 48%,
+    rgba(73, 12, 28, 0.12) 59%,
+    rgba(73, 12, 28, 0) 70%
   );
+}
+
+.hero-campaign-veil::before {
+  content: '';
+  position: absolute;
+  inset: 0 40% 0 0;
+  -webkit-backdrop-filter: blur(0.5px);
+  backdrop-filter: blur(0.5px);
+  -webkit-mask-image: linear-gradient(to right, black 30%, transparent);
+  mask-image: linear-gradient(to right, black 30%, transparent);
 }
 
 .hero-cutout-blend {
