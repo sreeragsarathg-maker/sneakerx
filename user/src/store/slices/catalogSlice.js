@@ -1,3 +1,4 @@
+import { paginateProducts } from '../../utils/paginateProducts.js';
 import { createAsyncThunk, createSelector, createSlice } from '@reduxjs/toolkit';
 import { api } from '../../api/client.js';
 import {
@@ -312,16 +313,9 @@ export const selectFilteredProducts = createSelector(
   }
 );
 
-const SHOP_PAGE_SIZE = 12;
-
 export const selectShopPage = createSelector(
   [selectFilteredProducts, (_, page) => page],
-  (products, requestedPage) => {
-    const totalPages = Math.ceil(products.length / SHOP_PAGE_SIZE);
-    const page = Math.max(1, Math.min(requestedPage, totalPages));
-    const start = (page - 1) * SHOP_PAGE_SIZE;
-    return { page, totalPages, start, visibleProducts: products.slice(start, start + SHOP_PAGE_SIZE) };
-  }
+  paginateProducts
 );
 
 export const selectCategoryCounts = createSelector(

@@ -1,6 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
+import ShopPagination from '../ShopPagination.jsx';
+import { paginateProducts } from '../../utils/paginateProducts.js';
 import EditorialSneakerCard from './EditorialSneakerCard.jsx';
 import { applyPresetFilter, fetchProducts } from '../../store/slices/catalogSlice.js';
 import { openQuickView } from '../../store/slices/uiSlice.js';
@@ -20,7 +22,8 @@ export default function CatalogArchiveSection({
   const dispatch = useDispatch();
   const [selectedCategory, setSelectedCategory] = useState('ALL');
   const [sortBy, setSortBy] = useState('featured');
-  const [visibleCount, setVisibleCount] = useState(8);
+  const [requestedPage, setPage] = useState(1);
+  const archiveRef = useRef(null);
 
   const catalogFiltered = useMemo(() => {
     const base =
@@ -45,13 +48,16 @@ export default function CatalogArchiveSection({
     return sorted;
   }, [products, selectedCategory, sortBy]);
 
-  const catalogDisplayed = useMemo(
-    () => catalogFiltered.slice(0, visibleCount),
-    [catalogFiltered, visibleCount]
-  );
+  const { page, totalPages, start, visibleProducts } = paginateProducts(catalogFiltered, requestedPage);
+
+  const changePage = (number) => {
+    if (number === page) return;
+    setPage(number);
+    archiveRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  };
 
   return (
-    <section id="catalog-archive" className="border-b border-light-outline-variant">
+    <section ref={archiveRef} id="catalog-archive" className="scroll-mt-24 border-b border-light-outline-variant">
       <div className="relative z-10 max-w-[1680px] mx-auto px-4 sm:px-gutter-lg lg:px-page-margin py-section-sm sm:py-section">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md mb-gutter-lg">
           <div>
@@ -74,7 +80,7 @@ export default function CatalogArchiveSection({
                     aria-pressed={active}
                     onClick={() => {
                       setSelectedCategory(cat);
-                      setVisibleCount(8);
+                      setPage(1);
                     }}
                     className={`px-3 py-1.5 border font-label text-label-sm uppercase rounded-none transition-colors ${
                       active
@@ -93,7 +99,10 @@ export default function CatalogArchiveSection({
               <select
                 aria-label="Sort sneakers"
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
+                onChange={(e) => {
+                  setSortBy(e.target.value);
+                  setPage(1);
+                }}
                 className="h-9 bg-light-surface text-light-on-surface border border-light-outline-variant px-3 pr-8 rounded-none font-label text-label-sm uppercase focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary"
               >
                 <option value="featured">Sort: Featured</option>
@@ -121,7 +130,7 @@ export default function CatalogArchiveSection({
         ) : (
           <>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-gutter-lg items-stretch">
-              {catalogDisplayed.map((product) => (
+              {visibleProducts.map((product) => (
                 <EditorialSneakerCard
                   key={product.id}
                   product={product}
@@ -136,37 +145,18 @@ export default function CatalogArchiveSection({
               ))}
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-              <span className="font-label text-label-sm text-light-on-surface-variant uppercase tabular-nums">
-                Showing {catalogDisplayed.length} of {catalogFiltered.length} sneakers
+            <div className="mt-8 flex flex-col items-center gap-4">
+              <span role="status" className="font-label text-label-sm text-light-on-surface-variant uppercase tabular-nums">
+                Showing {visibleProducts.length ? start + 1 : 0}&ndash;{start + visibleProducts.length} of {catalogFiltered.length} sneakers
               </span>
-              <div className="flex flex-wrap items-center gap-3">
-                {catalogDisplayed.length < catalogFiltered.length && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => setVisibleCount((c) => c + 12)}
-                      className="bg-light-primary text-light-on-primary px-5 sm:px-6 py-2.5 border border-light-primary font-body text-label-lg rounded-none hover:bg-light-primary-container transition-colors"
-                    >
-                      Load More (+12)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setVisibleCount(catalogFiltered.length)}
-                      className="bg-light-surface text-light-on-surface px-5 sm:px-6 py-2.5 border border-light-on-surface font-body text-label-lg rounded-none hover:bg-light-surface-container-low transition-colors"
-                    >
-                      Show All {catalogFiltered.length}
-                    </button>
-                  </>
-                )}
-                <Link
-                  to="/shop"
-                  onClick={() => dispatch(applyPresetFilter({}))}
-                  className="font-label text-label-md font-bold uppercase tracking-wider text-light-primary hover:underline ml-1"
-                >
-                  Open Filter View →
-                </Link>
-              </div>
+              <ShopPagination page={page} totalPages={totalPages} changePage={changePage} />
+              <Link
+                to="/shop"
+                onClick={() => dispatch(applyPresetFilter({}))}
+                className="font-label text-label-md font-bold uppercase tracking-wider text-light-primary hover:underline"
+              >
+                Open Filter View &rarr;
+              </Link>
             </div>
           </>
         )}

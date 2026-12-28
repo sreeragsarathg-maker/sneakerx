@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import ShopPagination from '../components/ShopPagination.jsx';
 import Layout from '../components/Layout';
 import ProductCard from '../components/ProductCard';
 import { ALL_SIZES } from '../data/products';
@@ -362,42 +363,7 @@ export default function ShopCatalogPage() {
                 <p role="status" className="font-body text-body-sm text-on-surface-variant tabular-nums">
                   Showing {start + 1}–{start + visibleProducts.length} of {filteredProducts.length} styles
                 </p>
-                {totalPages > 1 && (
-                  <nav aria-label="Shop pages" className="flex flex-wrap items-center justify-center gap-2 font-label text-label-md">
-                    <button
-                      type="button"
-                      disabled={page === 1}
-                      onClick={() => changePage(page - 1)}
-                      className="h-10 px-2 hover:underline disabled:opacity-40 disabled:no-underline"
-                    >
-                      Previous
-                    </button>
-                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((number) => (
-                      <button
-                        key={number}
-                        type="button"
-                        aria-label={`Page ${number}`}
-                        aria-current={page === number ? 'page' : undefined}
-                        onClick={() => changePage(number)}
-                        className={`h-10 min-w-10 rounded-full border transition-colors ${
-                          page === number
-                            ? 'bg-primary text-on-primary border-primary'
-                            : 'border-outline-variant hover:border-primary'
-                        }`}
-                      >
-                        {number}
-                      </button>
-                    ))}
-                    <button
-                      type="button"
-                      disabled={page === totalPages}
-                      onClick={() => changePage(page + 1)}
-                      className="h-10 px-2 hover:underline disabled:opacity-40 disabled:no-underline"
-                    >
-                      Next
-                    </button>
-                  </nav>
-                )}
+                <ShopPagination page={page} totalPages={totalPages} changePage={changePage} />
               </div>
             )}
           </div>
