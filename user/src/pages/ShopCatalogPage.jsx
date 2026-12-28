@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import Layout from '../components/Layout';
 import ProductCard from '../components/ProductCard';
@@ -7,7 +7,6 @@ import { ALL_SIZES } from '../data/products';
 import {
   applyPresetFilter,
   fetchProducts,
-  loadMore,
   resetFilters,
   selectBrandNames,
   selectCatalogError,
@@ -16,7 +15,7 @@ import {
   selectCategoryCounts,
   selectCategoryNames,
   selectFilteredProducts,
-  selectVisibleProducts,
+  selectShopPage,
   setPriceRange,
   setSearchQuery,
   setSortBy,
@@ -34,27 +33,34 @@ const PRICE_OPTIONS = [
 
 export default function ShopCatalogPage() {
   const dispatch = useDispatch();
-  const location = useLocation();
+  const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
 
   const catalog = useSelector(selectCatalogState);
   const status = useSelector(selectCatalogStatus);
   const error = useSelector(selectCatalogError);
   const filteredProducts = useSelector(selectFilteredProducts);
-  const visibleProducts = useSelector(selectVisibleProducts);
+  const requestedPage = Number(params.get('page'));
+  const pageNumber = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const { page, totalPages, start, visibleProducts } = useSelector(
+    (state) => selectShopPage(state, pageNumber)
+  );
   const categoryNames = useSelector(selectCategoryNames);
   const brandNames = useSelector(selectBrandNames);
   const categoryCounts = useSelector(selectCategoryCounts);
 
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const gender = params.get('gender');
-    const category = params.get('category');
-    const collection = params.get('collection');
-    const q = params.get('q');
+  const gender = params.get('gender');
+  const category = params.get('category');
+  const collection = params.get('collection');
+  const q = params.get('q');
 
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pageNumber]);
+
+  useEffect(() => {
     if (collection === 'limited') {
       navigate('/limited-edition', { replace: true });
       return;
@@ -70,13 +76,28 @@ export default function ShopCatalogPage() {
         })
       );
     }
-  }, [location.search, dispatch, navigate]);
+  }, [gender, category, collection, q, dispatch, navigate]);
+
+  const changePage = (nextPage) => {
+    if (nextPage === page) return;
+    const next = new URLSearchParams(params);
+    if (nextPage === 1) next.delete('page');
+    else next.set('page', String(nextPage));
+    setParams(next);
+  };
+
+  const updateFilter = (action) => {
+    dispatch(action);
+    const next = new URLSearchParams(params);
+    next.delete('page');
+    if (setSearchQuery.match(action)) next.delete('q');
+    if (toggleCategory.match(action)) next.delete('category');
+    if (next.toString() !== params.toString()) setParams(next, { replace: true });
+  };
 
   const handleReset = () => {
     dispatch(resetFilters());
-    if (location.search) {
-      navigate('/shop', { replace: true });
-    }
+    setParams({}, { replace: true });
   };
 
   const activeHeading = (() => {
@@ -122,7 +143,7 @@ export default function ShopCatalogPage() {
               <select
                 aria-label="Sort products"
                 value={catalog.sortBy}
-                onChange={(e) => dispatch(setSortBy(e.target.value))}
+                onChange={(e) => updateFilter(setSortBy(e.target.value))}
                 className="rounded-full border border-outline-variant bg-surface px-gutter-md py-2 font-label text-label-md text-on-surface min-h-[40px] focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <option value="featured">Featured</option>
@@ -143,7 +164,7 @@ export default function ShopCatalogPage() {
             </span>
             <button
               type="button"
-              onClick={() => dispatch(setSearchQuery(''))}
+              onClick={() => updateFilter(setSearchQuery(''))}
               className="font-label text-label-sm uppercase text-accent-light hover:underline"
             >
               Clear Search
@@ -180,7 +201,7 @@ export default function ShopCatalogPage() {
                 <input
                   type="checkbox"
                   checked={catalog.selectedCategories.length === 0}
-                  onChange={() => dispatch(toggleCategory('all'))}
+                  onChange={() => updateFilter(toggleCategory('all'))}
                   className="rounded border-outline text-primary focus:ring-primary"
                 />
                 <span>All Sneakers ({categoryCounts.all || 0})</span>
@@ -193,7 +214,7 @@ export default function ShopCatalogPage() {
                   <input
                     type="checkbox"
                     checked={catalog.selectedCategories.includes(catName)}
-                    onChange={() => dispatch(toggleCategory(catName))}
+                    onChange={() => updateFilter(toggleCategory(catName))}
                     className="rounded border-outline text-primary focus:ring-primary"
                   />
                   <span>
@@ -217,7 +238,7 @@ export default function ShopCatalogPage() {
                     <input
                       type="checkbox"
                       checked={catalog.selectedBrands.includes(brand)}
-                      onChange={() => dispatch(toggleBrand(brand))}
+                      onChange={() => updateFilter(toggleBrand(brand))}
                       className="rounded border-outline text-primary focus:ring-primary"
                     />
                     <span>{brand}</span>
@@ -238,7 +259,7 @@ export default function ShopCatalogPage() {
                     <button
                       key={size}
                       type="button"
-                      onClick={() => dispatch(toggleSize(size))}
+                      onClick={() => updateFilter(toggleSize(size))}
                       className={`rounded min-h-[40px] py-1.5 font-label text-label-sm tabular-nums transition-colors duration-state-change ${
                         active
                           ? 'border border-primary bg-primary text-on-primary'
@@ -266,7 +287,7 @@ export default function ShopCatalogPage() {
                     type="radio"
                     name="price"
                     checked={catalog.priceRange === opt.id}
-                    onChange={() => dispatch(setPriceRange(opt.id))}
+                    onChange={() => updateFilter(setPriceRange(opt.id))}
                     className="border-outline text-primary focus:ring-primary"
                   />
                   <span className="tabular-nums">{opt.label}</span>
@@ -336,20 +357,46 @@ export default function ShopCatalogPage() {
               </div>
             )}
 
-            {/* Load More / Pagination */}
             {filteredProducts.length > 0 && (
-              <div className="flex flex-col items-center gap-gutter-sm pt-gutter-md">
-                <p className="font-body text-body-sm text-on-surface-variant tabular-nums">
-                  Showing {visibleProducts.length} of {filteredProducts.length} styles
+              <div className="flex flex-col items-center gap-gutter-md pt-gutter-md">
+                <p role="status" className="font-body text-body-sm text-on-surface-variant tabular-nums">
+                  Showing {start + 1}–{start + visibleProducts.length} of {filteredProducts.length} styles
                 </p>
-                {visibleProducts.length < filteredProducts.length && (
-                  <button
-                    type="button"
-                    onClick={() => dispatch(loadMore())}
-                    className="inline-flex items-center justify-center rounded-full border border-primary bg-surface text-on-surface px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-wider hover:bg-primary hover:text-on-primary transition-colors duration-state-change"
-                  >
-                    Load More Sneakers
-                  </button>
+                {totalPages > 1 && (
+                  <nav aria-label="Shop pages" className="flex flex-wrap items-center justify-center gap-2 font-label text-label-md">
+                    <button
+                      type="button"
+                      disabled={page === 1}
+                      onClick={() => changePage(page - 1)}
+                      className="h-10 px-2 hover:underline disabled:opacity-40 disabled:no-underline"
+                    >
+                      Previous
+                    </button>
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((number) => (
+                      <button
+                        key={number}
+                        type="button"
+                        aria-label={`Page ${number}`}
+                        aria-current={page === number ? 'page' : undefined}
+                        onClick={() => changePage(number)}
+                        className={`h-10 min-w-10 rounded-full border transition-colors ${
+                          page === number
+                            ? 'bg-primary text-on-primary border-primary'
+                            : 'border-outline-variant hover:border-primary'
+                        }`}
+                      >
+                        {number}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      disabled={page === totalPages}
+                      onClick={() => changePage(page + 1)}
+                      className="h-10 px-2 hover:underline disabled:opacity-40 disabled:no-underline"
+                    >
+                      Next
+                    </button>
+                  </nav>
                 )}
               </div>
             )}

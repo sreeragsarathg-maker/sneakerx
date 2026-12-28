@@ -56,7 +56,6 @@ const initialState = {
   selectedSize: null,
   priceRange: 'all',
   sortBy: 'featured',
-  visibleCount: 12,
 };
 
 const catalogSlice = createSlice({
@@ -65,7 +64,6 @@ const catalogSlice = createSlice({
   reducers: {
     setSearchQuery(state, action) {
       state.searchQuery = action.payload;
-      state.visibleCount = 12;
     },
     toggleCategory(state, action) {
       const cat = action.payload;
@@ -76,7 +74,6 @@ const catalogSlice = createSlice({
       } else {
         state.selectedCategories.push(cat);
       }
-      state.visibleCount = 12;
     },
     toggleBrand(state, action) {
       const brand = action.payload;
@@ -85,30 +82,22 @@ const catalogSlice = createSlice({
       } else {
         state.selectedBrands.push(brand);
       }
-      state.visibleCount = 12;
     },
     setGender(state, action) {
       state.selectedGender = action.payload;
-      state.visibleCount = 12;
     },
     setCollection(state, action) {
       state.selectedCollection = action.payload;
-      state.visibleCount = 12;
     },
     toggleSize(state, action) {
       const size = Number(action.payload);
       state.selectedSize = state.selectedSize === size ? null : size;
-      state.visibleCount = 12;
     },
     setPriceRange(state, action) {
       state.priceRange = action.payload;
-      state.visibleCount = 12;
     },
     setSortBy(state, action) {
       state.sortBy = action.payload;
-    },
-    loadMore(state) {
-      state.visibleCount += 12;
     },
     applyPresetFilter(state, action) {
       const {
@@ -124,7 +113,6 @@ const catalogSlice = createSlice({
       state.selectedBrands = [];
       state.selectedSize = null;
       state.priceRange = 'all';
-      state.visibleCount = 12;
     },
     resetFilters(state) {
       return {
@@ -188,7 +176,6 @@ export const {
   toggleSize,
   setPriceRange,
   setSortBy,
-  loadMore,
   applyPresetFilter,
   resetFilters,
 } = catalogSlice.actions;
@@ -325,9 +312,16 @@ export const selectFilteredProducts = createSelector(
   }
 );
 
-export const selectVisibleProducts = createSelector(
-  [selectFilteredProducts, selectCatalogState],
-  (filtered, catalog) => filtered.slice(0, catalog.visibleCount)
+const SHOP_PAGE_SIZE = 12;
+
+export const selectShopPage = createSelector(
+  [selectFilteredProducts, (_, page) => page],
+  (products, requestedPage) => {
+    const totalPages = Math.ceil(products.length / SHOP_PAGE_SIZE);
+    const page = Math.max(1, Math.min(requestedPage, totalPages));
+    const start = (page - 1) * SHOP_PAGE_SIZE;
+    return { page, totalPages, start, visibleProducts: products.slice(start, start + SHOP_PAGE_SIZE) };
+  }
 );
 
 export const selectCategoryCounts = createSelector(
