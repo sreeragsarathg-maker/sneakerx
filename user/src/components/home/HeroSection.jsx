@@ -2,93 +2,25 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { applyPresetFilter } from '../../store/slices/catalogSlice.js';
-import { formatINR } from '../../utils/formatters.js';
-import { getPrimaryImage, getSellingPrice } from '../../utils/productHelpers.js';
 
-const CAMPAIGN_SLIDES = [
-  {
-    id: 'campaign-puma',
-    brand: 'Puma',
-    preferredIds: [35, 31],
-    fallbackProduct: {
-      id: 35,
-      name: 'Puma Slipstream',
-      brand: 'Puma',
-      category: 'Lifestyle',
-      price: 8999,
-      discountPrice: 7649,
-      images: ['/images/puma-slipstream.jpg'],
-    },
-  },
-  {
-    id: 'campaign-adidas',
-    brand: 'Adidas',
-    preferredIds: [17, 16],
-    fallbackProduct: {
-      id: 17,
-      name: 'Adidas Superstar',
-      brand: 'Adidas',
-      category: 'Lifestyle',
-      price: 8999,
-      discountPrice: 7649,
-      images: ['/images/adidas-superstar.jpg'],
-    },
-  },
-  {
-    id: 'campaign-nike',
-    brand: 'Nike',
-    preferredIds: [4, 3, 1],
-    fallbackProduct: {
-      id: 4,
-      name: 'Nike Air Jordan 1 Retro High',
-      brand: 'Nike',
-      category: 'Basketball',
-      price: 16995,
-      discountPrice: 14446,
-      images: ['/images/nike-air-jordan-1-retro-high.jpg'],
-    },
-  },
-];
-
-
-export default function HeroSection({ products = [], onShopNow }) {
+export default function HeroSection({ onShopNow }) {
   const dispatch = useDispatch();
-  const [showVideo, setShowVideo] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [activeSlide, setActiveSlide] = useState(0);
-
-  const syncedSlides = useMemo(() => {
-    return CAMPAIGN_SLIDES.map((campaign) => {
-      const preferred = campaign.preferredIds
-        .map((id) => products.find((p) => String(p.id) === String(id)))
-        .find(Boolean);
-      const byBrand = products.find(
-        (p) => p.brand?.toLowerCase() === campaign.brand.toLowerCase() && getPrimaryImage(p)
-      );
-      return {
-        ...campaign,
-        product: preferred || byBrand || campaign.fallbackProduct,
-      };
-    });
-  }, [products]);
+  const wideScreen = useMemo(() => window.matchMedia('(min-width: 768px)'), []);
+  const [isWide, setIsWide] = useState(wideScreen.matches);
+  const videoSrc = isWide ? '/SNEAKERX_Landscape.mp4' : '/SNEAKERX_Mobile.mp4';
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return undefined;
-    }
-    if (syncedSlides.length <= 1) return undefined;
-    const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % syncedSlides.length);
-    }, 2000);
-    return () => clearInterval(timer);
-  }, [syncedSlides.length]);
+    const updateWidth = (event) => setIsWide(event.matches);
+    wideScreen.addEventListener('change', updateWidth);
+    return () => wideScreen.removeEventListener('change', updateWidth);
+  }, [wideScreen]);
 
-  const currentSlide = syncedSlides[activeSlide] || syncedSlides[0];
-  const currentProduct = currentSlide?.product;
+  const [showVideo, setShowVideo] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   return (
     <section className="relative grid grid-cols-1 overflow-hidden border-b border-light-outline-variant bg-[#541C2A]">
       <div
-        className="relative col-start-1 row-start-1 w-full aspect-video max-h-[calc(100svh-82px)] z-0 pointer-events-none select-none overflow-hidden shrink-0"
+        className="relative col-start-1 row-start-1 w-full aspect-[9/16] md:aspect-video max-h-[calc(100svh-66px)] sm:max-h-[calc(100svh-82px)] z-0 pointer-events-none select-none overflow-hidden shrink-0"
         aria-hidden="true"
       >
         <img
@@ -98,13 +30,14 @@ export default function HeroSection({ products = [], onShopNow }) {
         />
         {showVideo && (
           <video
-            src="/SNEAKERX_Landscape.mp4"
+            key={videoSrc}
+            src={videoSrc}
             autoPlay
             muted
             loop
             playsInline
             onError={() => setShowVideo(false)}
-            className="absolute inset-0 w-full h-full object-cover object-top"
+            className="absolute inset-0 w-full h-full object-cover object-center md:object-top"
           />
         )}
       </div>
@@ -132,48 +65,6 @@ export default function HeroSection({ products = [], onShopNow }) {
           <span>Explore collection</span>
         </Link>
       </div>
-
-      {/* Mobile Live Campaign Tag tucked neatly below CTA buttons */}
-      {currentProduct && (
-        <Link
-          to={`/product/${currentProduct.id}`}
-          className="lg:hidden justify-self-end m-3 inline-flex items-center gap-2.5 bg-[#251B1D]/90 border border-[#F3EBDD]/35 px-3.5 py-2 rounded-none text-[#F3EBDD] hover:border-[#F3EBDD] transition-colors max-w-[calc(100%-1.5rem)]"
-        >
-          <span className="font-label text-[10px] uppercase text-[#F3EBDD] font-bold tabular-nums shrink-0">
-            {String(activeSlide + 1).padStart(2, '0')} / {String(syncedSlides.length).padStart(2, '0')}
-          </span>
-          <span className="font-body text-xs font-semibold truncate">
-            {currentProduct.name}
-          </span>
-          <span className="font-label text-[11px] text-[#F3EBDD]/80 tabular-nums shrink-0">
-            {formatINR(getSellingPrice(currentProduct))}
-          </span>
-          <span className="material-symbols-outlined text-[15px] text-[#F3EBDD] shrink-0" aria-hidden="true">
-            arrow_outward
-          </span>
-        </Link>
-      )}
-
-      {/* Desktop Live Featured Product Tag linking active campaign sneaker */}
-      {currentProduct && (
-        <Link
-          to={`/product/${currentProduct.id}`}
-          className="hidden lg:inline-flex absolute bottom-6 left-8 z-20 items-center gap-2.5 bg-[#251B1D]/85 border border-[#F3EBDD]/35 px-3.5 py-2 rounded-none text-[#F3EBDD] hover:border-[#F3EBDD] transition-colors"
-        >
-          <span className="font-label text-[11px] uppercase text-[#F3EBDD] font-bold tabular-nums shrink-0">
-            {String(activeSlide + 1).padStart(2, '0')} / {String(syncedSlides.length).padStart(2, '0')}
-          </span>
-          <span className="font-body text-body-sm font-semibold">
-            {currentProduct.name}
-          </span>
-          <span className="font-label text-[11px] text-[#F3EBDD]/80 tabular-nums">
-            {formatINR(getSellingPrice(currentProduct))}
-          </span>
-          <span className="material-symbols-outlined text-[15px] text-[#F3EBDD] shrink-0" aria-hidden="true">
-            arrow_outward
-          </span>
-        </Link>
-      )}
     </section>
   );
 }

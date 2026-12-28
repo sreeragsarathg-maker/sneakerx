@@ -126,7 +126,6 @@ export default function HomePage() {
     <Layout footerVariant="full">
       <main id="top" className="flex-1 text-light-on-surface font-body">
         <HeroSection
-          products={products}
           onShopNow={() => scrollToSection('silhouettes')}
         />
 
